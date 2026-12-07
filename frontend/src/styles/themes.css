@@ -1,0 +1,160 @@
+/* PARADOX — 5 Atmosphere Theme Presets & Accessibility Overrides */
+
+:root,
+[data-theme='midnight-noir'] {
+  --bg-primary: #0a0b0f;
+  --bg-secondary: #101218;
+  --bg-panel: #171d29;
+  --bg-interactive: #1d2432;
+  --border-subtle: #252c36;
+  --border-strong: rgba(184, 155, 101, 0.38);
+  --accent-primary: #b89b65;
+  --accent-highlight: #d7be91;
+  --accent-danger: #8f303b;
+  --accent-info: #527d87;
+  --text-primary: #e9e3d8;
+  --text-secondary: #969ba8;
+  --gradient-noir-backdrop:
+    radial-gradient(
+      ellipse 80% 60% at 50% 15%,
+      rgba(23, 29, 41, 0.72) 0%,
+      rgba(16, 18, 24, 0.92) 52%,
+      #0a0b0f 100%
+    ),
+    linear-gradient(180deg, #101218 0%, #0a0b0f 100%);
+}
+
+[data-theme='crimson-incident'] {
+  --bg-primary: #0b080a;
+  --bg-secondary: #140e12;
+  --bg-panel: #1f151b;
+  --bg-interactive: #291b23;
+  --border-subtle: #38242c;
+  --border-strong: rgba(143, 48, 59, 0.55);
+  --accent-primary: #c48a5e;
+  --accent-highlight: #e1ba91;
+  --accent-danger: #a63644;
+  --accent-info: #5d7e87;
+  --text-primary: #efe6e1;
+  --text-secondary: #a99ba0;
+  --gradient-noir-backdrop:
+    radial-gradient(
+      ellipse 78% 58% at 60% 18%,
+      rgba(143, 48, 59, 0.24) 0%,
+      rgba(20, 14, 18, 0.94) 55%,
+      #0b080a 100%
+    ),
+    linear-gradient(180deg, #140e12 0%, #0b080a 100%);
+}
+
+[data-theme='winter-silence'] {
+  --bg-primary: #090c11;
+  --bg-secondary: #0f141c;
+  --bg-panel: #161e2b;
+  --bg-interactive: #1d2838;
+  --border-subtle: #273342;
+  --border-strong: rgba(82, 125, 135, 0.48);
+  --accent-primary: #8ab3bd;
+  --accent-highlight: #d7be91;
+  --accent-danger: #9b3a45;
+  --accent-info: #527d87;
+  --text-primary: #e7ecf2;
+  --text-secondary: #92a1b3;
+  --gradient-noir-backdrop:
+    radial-gradient(
+      ellipse 80% 65% at 45% 15%,
+      rgba(82, 125, 135, 0.24) 0%,
+      rgba(15, 20, 28, 0.94) 54%,
+      #090c11 100%
+    ),
+    linear-gradient(180deg, #0f141c 0%, #090c11 100%);
+}
+
+[data-theme='archive'] {
+  --bg-primary: #0d0b09;
+  --bg-secondary: #15120e;
+  --bg-panel: #1e1a15;
+  --bg-interactive: #28231c;
+  --border-subtle: #352e24;
+  --border-strong: rgba(215, 190, 145, 0.42);
+  --accent-primary: #c4a46a;
+  --accent-highlight: #e5cfa2;
+  --accent-danger: #94373f;
+  --accent-info: #5f858c;
+  --text-primary: #ede5d6;
+  --text-secondary: #a69d8e;
+  --gradient-noir-backdrop:
+    radial-gradient(
+      ellipse 80% 60% at 50% 20%,
+      rgba(45, 37, 26, 0.6) 0%,
+      rgba(21, 18, 14, 0.94) 55%,
+      #0d0b09 100%
+    ),
+    linear-gradient(180deg, #15120e 0%, #0d0b09 100%);
+}
+
+[data-theme='high-contrast'],
+.high-contrast {
+  --bg-primary: #000000;
+  --bg-secondary: #090b0f;
+  --bg-panel: #11151e;
+  --bg-interactive: #1b2230;
+  --border-subtle: #667085;
+  --border-strong: #f2d680;
+  --accent-primary: #f2d680;
+  --accent-highlight: #fff0b3;
+  --accent-danger: #ff5c6c;
+  --accent-info: #6ad2e6;
+  --text-primary: #ffffff;
+  --text-secondary: #d4dae6;
+  --gradient-noir-backdrop: linear-gradient(180deg, #090b0f 0%, #000000 100%);
+  --gradient-panel-surface: linear-gradient(180deg, #11151e 0%, #090b0f 100%);
+  --focus-ring: 0 0 0 3px #000000, 0 0 0 6px #fff0b3;
+}
+
+/* Text Scaling Classes */
+.text-scale-sm {
+  --paradox-text-scale: 0.9;
+}
+.text-scale-md {
+  --paradox-text-scale: 1;
+}
+.text-scale-lg {
+  --paradox-text-scale: 1.15;
+}
+.text-scale-xl {
+  --paradox-text-scale: 1.3;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduce-motion {
+  --duration-fast: 1ms;
+  --duration-base: 1ms;
+  --duration-slow: 1ms;
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

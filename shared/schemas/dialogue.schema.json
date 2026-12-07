@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paradox.local/schemas/dialogue.schema.json",
+  "title": "PARADOX Dialogue Contracts",
+  "description": "Strict AI-isolated dialogue request, structured model output, and verified dialogue response contracts.",
+  "type": "object",
+  "$defs": {
+    "EmotionalTone": {
+      "type": "string",
+      "enum": [
+        "calm",
+        "guarded",
+        "nervous",
+        "defensive",
+        "distressed",
+        "cooperative",
+        "hostile",
+        "evasive",
+        "breaking"
+      ]
+    },
+    "SuggestedExpression": {
+      "type": "string",
+      "enum": [
+        "neutral",
+        "frown",
+        "wide_eyed",
+        "clenched",
+        "averted_gaze",
+        "relieved",
+        "smirk",
+        "trembling"
+      ]
+    },
+    "AnimationCue": {
+      "type": "string",
+      "enum": [
+        "idle_breathe",
+        "lean_forward",
+        "lean_back",
+        "head_shake",
+        "nod",
+        "glances_away",
+        "hand_gesture",
+        "tense_posture"
+      ]
+    },
+    "PermittedFact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["factId", "statement", "alreadyDisclosed"],
+      "properties": {
+        "factId": { "type": "string", "minLength": 1 },
+        "statement": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "alreadyDisclosed": { "type": "boolean" },
+        "minTrust": { "type": "number", "minimum": 0, "maximum": 100 },
+        "minStress": { "type": "number", "minimum": 0, "maximum": 100 },
+        "requiredEvidenceIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "PresentedEvidenceSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category", "summary"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 }
+      }
+    },
+    "DialogueRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "caseId",
+        "characterId",
+        "characterProfile",
+        "permittedFacts",
+        "interviewSummary",
+        "playerQuestion",
+        "presentedEvidence",
+        "turnNumber"
+      ],
+      "properties": {
+        "caseId": { "type": "string", "minLength": 1 },
+        "sessionId": { "type": "string", "maxLength": 128 },
+        "characterId": { "type": "string", "minLength": 1 },
+        "characterProfile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "occupation",
+            "personality",
+            "speakingStyle",
+            "emotionalState",
+            "trust",
+            "stress",
+            "cooperation"
+          ],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "occupation": { "type": "string", "minLength": 1 },
+            "personality": { "type": "string", "minLength": 1, "maxLength": 400 },
+            "speakingStyle": { "type": "string", "minLength": 1, "maxLength": 400 },
+            "emotionalState": { "type": "string", "minLength": 1 },
+            "trust": { "type": "number", "minimum": 0, "maximum": 100 },
+            "stress": { "type": "number", "minimum": 0, "maximum": 100 },
+            "cooperation": { "type": "number", "minimum": 0, "maximum": 100 },
+            "voicePitch": { "type": "number", "minimum": 0.5, "maximum": 2.0 }
+          }
+        },
+        "permittedFacts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PermittedFact" }
+        },
+        "interviewSummary": { "type": "string", "maxLength": 2000 },
+        "playerQuestion": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "presentedEvidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PresentedEvidenceSummary" }
+        },
+        "disclosureRules": {
+          "type": "array",
+          "items": { "type": "object", "additionalProperties": true }
+        },
+        "turnNumber": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "StructuredDialogueOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dialogue_text",
+        "disclosed_fact_ids",
+        "emotional_tone",
+        "suggested_expression",
+        "animation_cue"
+      ],
+      "properties": {
+        "dialogue_text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "disclosed_fact_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "emotional_tone": { "$ref": "#/$defs/EmotionalTone" },
+        "suggested_expression": { "$ref": "#/$defs/SuggestedExpression" },
+        "animation_cue": { "$ref": "#/$defs/AnimationCue" }
+      }
+    },
+    "DialogueResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dialogue_text",
+        "disclosed_fact_ids",
+        "emotional_tone",
+        "suggested_expression",
+        "animation_cue",
+        "trust_delta",
+        "stress_delta",
+        "cooperation_delta",
+        "provider",
+        "fallback_used"
+      ],
+      "properties": {
+        "dialogue_text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "disclosed_fact_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "emotional_tone": { "$ref": "#/$defs/EmotionalTone" },
+        "suggested_expression": { "$ref": "#/$defs/SuggestedExpression" },
+        "animation_cue": { "$ref": "#/$defs/AnimationCue" },
+        "trust_delta": { "type": "number", "minimum": -30, "maximum": 30 },
+        "stress_delta": { "type": "number", "minimum": -30, "maximum": 30 },
+        "cooperation_delta": { "type": "number", "minimum": -30, "maximum": 30 },
+        "provider": {
+          "type": "string",
+          "enum": ["rule_based", "groq", "cached"]
+        },
+        "fallback_used": { "type": "boolean" },
+        "rejected_fact_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "warnings": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$ref": "#/$defs/DialogueResponse"
+}

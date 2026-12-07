@@ -1,0 +1,601 @@
+{
+  "caseId": "ch01_clockmakers_chime",
+  "seed": "paradox-ch1-1928",
+  "generatorVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "chapter": 1,
+  "mode": "story",
+  "difficulty": "detective",
+  "title": "The Clockmaker's Last Chime",
+  "subtitle": "A locked-study homicide beneath the chimes of Blackwood Hall",
+  "synopsis": "Master horologist Arthur Vance is found dead beside a shattered grandfather clock. Three insiders remain inside the rain-locked estate, each guarding a secret—yet only one falsified time itself.",
+  "themePreset": "midnight-noir",
+  "incident": {
+    "id": "inc_vance_homicide",
+    "title": "Assault in the Study",
+    "summary": "Arthur Vance was struck down beside his grandfather clock before the assailant tampered with the hands to stage a later time of death.",
+    "incidentType": "homicide",
+    "occurredAt": "22:18",
+    "locationId": "loc_study",
+    "discoveryTime": "23:05",
+    "weather": "Heavy midnight rain",
+    "atmosphereTags": ["rain", "clockwork", "candlelight", "noir"]
+  },
+  "victim": {
+    "id": "vic_arthur_vance",
+    "name": "Arthur Vance",
+    "age": 62,
+    "occupation": "Master Horologist",
+    "background": "Founder of Vance Chronometers who recently ordered an independent audit of his workshop ledgers.",
+    "causeOfDeath": "Blunt force trauma from a brass clock weight",
+    "timeOfDeathWindow": {
+      "earliest": "22:15",
+      "latest": "22:25"
+    },
+    "lastSeenLocationId": "loc_study",
+    "lastSeenAt": "22:00"
+  },
+  "culpritId": "char_julian_knox",
+  "motive": {
+    "id": "mot_embezzlement_coverup",
+    "category": "coverup",
+    "summary": "Concealing systematic embezzlement of bespoke tourbillon components",
+    "detailedReasoning": "Julian Knox had diverted precision escapements and gold casings from the workshop for eighteen months. Arthur scheduled a morning audit that would expose Julian's forged ledger signatures.",
+    "targetCharacterId": "vic_arthur_vance",
+    "supportingFactIds": ["fact_uv_ledger_forgeries", "fact_audit_threat"],
+    "relatedEvidenceIds": ["ev_embezzlement_ledger"]
+  },
+  "opportunity": {
+    "id": "opp_study_window",
+    "eventId": "evt_study_assault",
+    "locationId": "loc_study",
+    "windowStart": "22:15",
+    "windowEnd": "22:25",
+    "mechanism": "Struck Arthur during a confrontation over the workshop ledger, then pushed the stopped clock hands ahead to 22:45.",
+    "accessMethod": "Used the study service passage connecting from the horology workshop.",
+    "alibiWeakness": "Julian claimed to hear the 22:45 chime from the conservatory, unaware the pendulum snapped at 22:18.",
+    "corroboratingEvidenceIds": ["ev_shattered_pendulum", "ev_stained_cufflink"]
+  },
+  "characters": [
+    {
+      "id": "char_julian_knox",
+      "name": "Julian Knox",
+      "age": 34,
+      "occupation": "Senior Horology Apprentice",
+      "background": "Trained under Arthur for nine years and managed workshop procurement until recent audit discrepancies emerged.",
+      "personality": "Composed, meticulous, quietly resentful when questioned about competence.",
+      "speakingStyle": "Measured, formal cadence with precise time references.",
+      "emotionalState": {
+        "primary": "guarded",
+        "intensity": 42,
+        "composure": 78
+      },
+      "initialTrust": 45,
+      "stress": 35,
+      "cooperation": 55,
+      "publicTestimony": "I spent the entire hour from 22:00 to 23:00 cataloging blueprints in the conservatory and distinctly heard the study clock chime at 22:45.",
+      "knownFactIds": [
+        "fact_audit_threat",
+        "fact_uv_ledger_forgeries",
+        "fact_clock_tampering"
+      ],
+      "hiddenSecretIds": ["sec_julian_cufflink"],
+      "outfitPalette": {
+        "primary": "#171D29",
+        "secondary": "#252C36",
+        "accent": "#B89B65"
+      },
+      "voicePitch": 0.92,
+      "isSuspect": true
+    },
+    {
+      "id": "char_elena_rostova",
+      "name": "Elena Rostova",
+      "age": 41,
+      "occupation": "Estate Archivist",
+      "background": "Hired to catalog the Vance family collection while privately searching for documents clearing her late father's name.",
+      "personality": "Observant, cautious, protective of family archives.",
+      "speakingStyle": "Concise, literary phrasing with brief pauses before answering.",
+      "emotionalState": {
+        "primary": "nervous",
+        "intensity": 55,
+        "composure": 62
+      },
+      "initialTrust": 52,
+      "stress": 48,
+      "cooperation": 68,
+      "publicTestimony": "I walked along the gallery corridor shortly after 22:15 when the study clock stopped abruptly mid-stroke; it never chimed again.",
+      "knownFactIds": ["fact_clock_stopped_early", "fact_archive_copy"],
+      "hiddenSecretIds": ["sec_elena_ledger"],
+      "outfitPalette": {
+        "primary": "#2A1F28",
+        "secondary": "#101218",
+        "accent": "#D7BE91"
+      },
+      "voicePitch": 1.08,
+      "isSuspect": true
+    },
+    {
+      "id": "char_marcus_bell",
+      "name": "Marcus Bell",
+      "age": 49,
+      "occupation": "Private Financier",
+      "background": "Extended high-interest loans to Arthur's estate and arrived unannounced earlier in the evening to settle a private debt.",
+      "personality": "Blunt, impatient, defensive about financial dealings.",
+      "speakingStyle": "Curt, clipped sentences focused on timelines and receipts.",
+      "emotionalState": {
+        "primary": "defensive",
+        "intensity": 58,
+        "composure": 54
+      },
+      "initialTrust": 38,
+      "stress": 52,
+      "cooperation": 46,
+      "publicTestimony": "I stepped out of the estate gate before 22:05 after my meeting concluded and heard Julian arguing near the workshop earlier.",
+      "knownFactIds": ["fact_marcus_early_exit", "fact_argument_overheard"],
+      "hiddenSecretIds": ["sec_marcus_debt"],
+      "outfitPalette": {
+        "primary": "#23252C",
+        "secondary": "#14161B",
+        "accent": "#8F303B"
+      },
+      "voicePitch": 0.84,
+      "isSuspect": true
+    }
+  ],
+  "canonicalTimeline": [
+    {
+      "id": "evt_marcus_meeting",
+      "timestamp": "21:45",
+      "orderIndex": 0,
+      "title": "Marcus Arrives via Conservatory Path",
+      "description": "Marcus enters through the conservatory garden path in muddy boots to collect a private promissory note.",
+      "locationId": "loc_conservatory",
+      "participantIds": ["char_marcus_bell", "vic_arthur_vance"],
+      "isKeyEvent": false,
+      "visibility": "discoverable"
+    },
+    {
+      "id": "evt_marcus_departure",
+      "timestamp": "22:05",
+      "orderIndex": 1,
+      "title": "Marcus Departs Estate Grounds",
+      "description": "Marcus exits the front gate after hearing raised voices between Arthur and Julian in the workshop corridor.",
+      "locationId": "loc_workshop",
+      "participantIds": ["char_marcus_bell"],
+      "isKeyEvent": false,
+      "visibility": "public"
+    },
+    {
+      "id": "evt_study_assault",
+      "timestamp": "22:18",
+      "orderIndex": 2,
+      "title": "Fatal Confrontation in the Study",
+      "description": "Julian confronts Arthur over the scheduled audit and strikes him with a brass clock weight, shattering the grandfather clock pendulum.",
+      "locationId": "loc_study",
+      "participantIds": ["char_julian_knox", "vic_arthur_vance"],
+      "isKeyEvent": true,
+      "visibility": "hidden"
+    },
+    {
+      "id": "evt_clock_tampering",
+      "timestamp": "22:22",
+      "orderIndex": 3,
+      "title": "Clock Hands Moved to 22:45",
+      "description": "Julian advances the stopped clock hands to 22:45 and retreats through the conservatory, dropping an oil-stained cufflink.",
+      "locationId": "loc_study",
+      "participantIds": ["char_julian_knox"],
+      "isKeyEvent": true,
+      "visibility": "hidden"
+    },
+    {
+      "id": "evt_body_discovered",
+      "timestamp": "23:05",
+      "orderIndex": 4,
+      "title": "Body Discovered in Study",
+      "description": "Elena enters the study with tea archives and discovers Arthur beside the stopped clock.",
+      "locationId": "loc_study",
+      "participantIds": ["char_elena_rostova", "vic_arthur_vance"],
+      "isKeyEvent": false,
+      "visibility": "public"
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_study",
+      "name": "Vance's Study",
+      "description": "Mahogany-paneled study dominated by a tall grandfather clock with a cracked glass door.",
+      "zone": "Upper East Wing",
+      "scenePreset": "study",
+      "connectedLocationIds": ["loc_workshop", "loc_conservatory"],
+      "unlockedByDefault": true,
+      "ambientProfile": "clock_and_rain",
+      "hotspotCoords": { "x": 0, "y": 1.2, "z": 0 }
+    },
+    {
+      "id": "loc_workshop",
+      "name": "Horology Workshop",
+      "description": "Precision workbenches littered with loupes, brass gears, and locked procurement ledgers.",
+      "zone": "Lower West Wing",
+      "scenePreset": "workshop",
+      "connectedLocationIds": ["loc_study", "loc_conservatory"],
+      "unlockedByDefault": true,
+      "ambientProfile": "fluorescent_hum",
+      "hotspotCoords": { "x": -4, "y": 0.9, "z": 2 }
+    },
+    {
+      "id": "loc_conservatory",
+      "name": "Rain-Swept Conservatory",
+      "description": "Glass-roofed botanical room overlooking the garden wall where rain drums against iron mullions.",
+      "zone": "Garden Annex",
+      "scenePreset": "conservatory",
+      "connectedLocationIds": ["loc_study", "loc_workshop"],
+      "unlockedByDefault": false,
+      "unlockCondition": {
+        "requiredEvidenceIds": ["ev_brass_key"],
+        "requiredFactIds": []
+      },
+      "ambientProfile": "rain_window",
+      "hotspotCoords": { "x": 5, "y": 1.0, "z": -3 }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel_julian_arthur",
+      "fromCharacterId": "char_julian_knox",
+      "toCharacterId": "vic_arthur_vance",
+      "type": "apprentice_mentor",
+      "description": "Nine-year apprenticeship strained by Arthur's sudden audit notice.",
+      "tensionLevel": 85,
+      "isPublic": false
+    },
+    {
+      "id": "rel_elena_arthur",
+      "fromCharacterId": "char_elena_rostova",
+      "toCharacterId": "vic_arthur_vance",
+      "type": "archivist_employer",
+      "description": "Professional research contract complicated by an old family dispute.",
+      "tensionLevel": 40,
+      "isPublic": true
+    },
+    {
+      "id": "rel_marcus_arthur",
+      "fromCharacterId": "char_marcus_bell",
+      "toCharacterId": "vic_arthur_vance",
+      "type": "creditor_debtor",
+      "description": "Private loan agreement settled in cash prior to the incident.",
+      "tensionLevel": 60,
+      "isPublic": false
+    }
+  ],
+  "characterKnowledge": [
+    {
+      "characterId": "char_julian_knox",
+      "knownFactIds": ["fact_audit_threat", "fact_uv_ledger_forgeries", "fact_clock_tampering"],
+      "witnessedEventIds": ["evt_study_assault", "evt_clock_tampering"],
+      "suspectedCharacterIds": ["char_marcus_bell"],
+      "disclosureRules": [
+        {
+          "factId": "fact_audit_threat",
+          "statement": "Arthur did mention reviewing the quarterly invoices tomorrow morning, though there was nothing unusual to hide.",
+          "conditionType": "stress_threshold",
+          "minStress": 45,
+          "hintText": "Press Julian about the workshop procurement schedule."
+        },
+        {
+          "factId": "fact_uv_ledger_forgeries",
+          "statement": "Those UV markings carry my bench stamp only because Arthur authorized emergency substitutions—I swear it!",
+          "conditionType": "evidence_presented",
+          "requiredEvidenceIds": ["ev_embezzlement_ledger"],
+          "hintText": "Confront Julian with the UV-scanned ledger."
+        }
+      ]
+    },
+    {
+      "characterId": "char_elena_rostova",
+      "knownFactIds": ["fact_clock_stopped_early", "fact_archive_copy"],
+      "witnessedEventIds": ["evt_body_discovered"],
+      "suspectedCharacterIds": ["char_julian_knox"],
+      "disclosureRules": [
+        {
+          "factId": "fact_clock_stopped_early",
+          "statement": "I was listening from the gallery at 22:18 when the study pendulum snapped—there could not have been a 22:45 chime.",
+          "conditionType": "always",
+          "contradictsTestimonyId": "test_julian_alibi"
+        },
+        {
+          "factId": "fact_archive_copy",
+          "statement": "I photographed one historical deed for my father's estate record, nothing connected to tonight's tragedy.",
+          "conditionType": "trust_threshold",
+          "minTrust": 60
+        }
+      ]
+    },
+    {
+      "characterId": "char_marcus_bell",
+      "knownFactIds": ["fact_marcus_early_exit", "fact_argument_overheard"],
+      "witnessedEventIds": ["evt_marcus_meeting", "evt_marcus_departure"],
+      "suspectedCharacterIds": ["char_julian_knox"],
+      "disclosureRules": [
+        {
+          "factId": "fact_argument_overheard",
+          "statement": "Before I stepped outside at 22:05, Julian was shouting at the old man about missing gold escapements.",
+          "conditionType": "trust_threshold",
+          "minTrust": 50
+        },
+        {
+          "factId": "fact_marcus_early_exit",
+          "statement": "Fine—those muddy prints by the conservatory glass are mine from 21:45, when I came in discreetly to collect my promissory note.",
+          "conditionType": "evidence_presented",
+          "requiredEvidenceIds": ["ev_muddy_bootprint"]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_shattered_pendulum",
+      "name": "Shattered Clock Pendulum",
+      "category": "forensic",
+      "description": "The grandfather clock face reads 22:45, yet its internal brass pendulum is sheared off and jammed at the 22:18 gear notch.",
+      "locationId": "loc_study",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_grandfather_clock"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_gear_notch",
+          "label": "Sheared Gear Notch",
+          "detailText": "Fresh scratch marks show the minute hand was forced clockwise after the escapement jammed at 22:18.",
+          "revealsFactIds": ["fact_clock_tampering"]
+        }
+      ],
+      "forensicPuzzleType": "timeline_align",
+      "forensicFindings": "Mechanical wear confirms the clock stopped permanently at 22:18 before someone manually advanced the hands to 22:45.",
+      "relatedEventIds": ["evt_study_assault", "evt_clock_tampering"],
+      "relatedCharacterIds": ["char_julian_knox", "char_elena_rostova"],
+      "provenance": "Recovered inside the study grandfather clock cabinet.",
+      "relatedDeductionIds": ["ded_tampered_clock"],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_brass_key",
+      "name": "Conservatory Skeleton Key",
+      "category": "physical",
+      "description": "A tarnished iron-and-brass latch key resting atop Arthur's study blotter.",
+      "locationId": "loc_study",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_study_desk"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_key_tag",
+          "label": "Engraved Tag",
+          "detailText": "Stamped 'Annex Glasshouse — Night Latch'.",
+          "revealsFactIds": []
+        }
+      ],
+      "forensicPuzzleType": "none",
+      "forensicFindings": "Matches the interior lock of the Rain-Swept Conservatory.",
+      "relatedEventIds": ["evt_clock_tampering"],
+      "relatedCharacterIds": ["char_julian_knox"],
+      "provenance": "Found beside Arthur's inkwell.",
+      "relatedDeductionIds": [],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_embezzlement_ledger",
+      "name": "Annotated Workshop Ledger",
+      "category": "financial",
+      "description": "Procurement ledger with erased cost columns and faint ultraviolet correction marks.",
+      "locationId": "loc_workshop",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_workbench_drawer"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_uv_stamp",
+          "label": "UV Bench Stamp",
+          "detailText": "Ultraviolet inspection exposes £14,000 in diverted gold casings initialed 'JK-07'.",
+          "revealsFactIds": ["fact_uv_ledger_forgeries"]
+        }
+      ],
+      "forensicPuzzleType": "uv_scan",
+      "forensicFindings": "UV scan reveals Julian Knox's bench cipher 'JK-07' beneath bleached ink entries and an audit flag dated for tomorrow.",
+      "relatedEventIds": ["evt_study_assault"],
+      "relatedCharacterIds": ["char_julian_knox"],
+      "provenance": "Locked tray inside the horology workshop.",
+      "relatedDeductionIds": ["ded_workshop_audit"],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_muddy_bootprint",
+      "name": "Muddy Garden Bootprint",
+      "category": "physical",
+      "description": "A size-10 boot impression in damp moss just inside the conservatory threshold.",
+      "locationId": "loc_conservatory",
+      "discoveryCondition": {
+        "type": "unlock",
+        "requiredEvidenceIds": ["ev_brass_key"],
+        "hotspotId": "hs_garden_door"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_mud_drying",
+          "label": "Dry Perimeter Crust",
+          "detailText": "The mud dried around the edges nearly half an hour before the 22:18 rainfall surge.",
+          "revealsFactIds": ["fact_marcus_early_exit"]
+        }
+      ],
+      "forensicPuzzleType": "chemical_trace",
+      "forensicFindings": "Soil moisture analysis dates the print to ~21:45, matching Marcus Bell's discreet arrival rather than the murder window.",
+      "relatedEventIds": ["evt_marcus_meeting"],
+      "relatedCharacterIds": ["char_marcus_bell"],
+      "provenance": "Threshold of the Rain-Swept Conservatory.",
+      "relatedDeductionIds": [],
+      "isMisleading": true,
+      "misleadingExplanation": "This print was left by Marcus Bell at 21:45 while settling a private debt and does not place him at the 22:18 homicide."
+    },
+    {
+      "id": "ev_stained_cufflink",
+      "name": "Oil-Stained Gear Cufflink",
+      "category": "personal",
+      "description": "A silver gear-shaped cufflink wedged beneath the conservatory potting bench.",
+      "locationId": "loc_conservatory",
+      "discoveryCondition": {
+        "type": "unlock",
+        "requiredEvidenceIds": ["ev_brass_key"],
+        "hotspotId": "hs_potting_bench"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_oil_residue",
+          "label": "Clock Oil & Blood Trace",
+          "detailText": "Contains antique sperm-whale clock oil identical to the study grandfather clock and a microscopic smudge of Arthur's blood.",
+          "revealsFactIds": ["fact_clock_tampering"]
+        }
+      ],
+      "forensicPuzzleType": "chemical_trace",
+      "forensicFindings": "Spectrometry matches the cufflink's oil residue exclusively to the study grandfather clock cabinet and Julian Knox's bespoke shirt pair.",
+      "relatedEventIds": ["evt_study_assault", "evt_clock_tampering"],
+      "relatedCharacterIds": ["char_julian_knox"],
+      "provenance": "Recovered beneath the conservatory potting bench.",
+      "relatedDeductionIds": ["ded_workshop_audit"],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    }
+  ],
+  "testimonies": [
+    {
+      "id": "test_julian_alibi",
+      "characterId": "char_julian_knox",
+      "statement": "I was in the conservatory all hour and heard the study clock strike 22:45 cleanly.",
+      "claimedTimelineEventIds": ["evt_clock_tampering"],
+      "claimedLocationId": "loc_conservatory",
+      "claimedTimeWindow": { "start": "22:00", "end": "23:00" },
+      "isTruthful": false,
+      "contradictionIds": ["ded_tampered_clock"],
+      "contradictedByEvidenceIds": ["ev_shattered_pendulum", "ev_stained_cufflink"],
+      "topicTags": ["alibi", "clock", "conservatory"]
+    },
+    {
+      "id": "test_elena_chime",
+      "characterId": "char_elena_rostova",
+      "statement": "The study clock stopped abruptly just after 22:15 while I was in the upper corridor; there was no 22:45 chime.",
+      "claimedTimelineEventIds": ["evt_study_assault"],
+      "claimedLocationId": "loc_study",
+      "claimedTimeWindow": { "start": "22:15", "end": "22:25" },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": ["clock", "timeline"]
+    },
+    {
+      "id": "test_marcus_departure",
+      "characterId": "char_marcus_bell",
+      "statement": "I concluded my business and walked out the estate gate before 22:05 after hearing Arthur and Julian argue.",
+      "claimedTimelineEventIds": ["evt_marcus_departure"],
+      "claimedLocationId": "loc_workshop",
+      "claimedTimeWindow": { "start": "21:45", "end": "22:05" },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": ["argument", "departure"]
+    }
+  ],
+  "innocentSecrets": [
+    {
+      "id": "sec_elena_ledger",
+      "characterId": "char_elena_rostova",
+      "summary": "Elena secretly photographed an archival 1904 deed to exonerate her late father.",
+      "reasonForHiding": "Feared dismissal from the estate archive before completing her research.",
+      "relatedEvidenceIds": [],
+      "relatedFactIds": ["fact_archive_copy"],
+      "isRedHerring": false
+    },
+    {
+      "id": "sec_marcus_debt",
+      "characterId": "char_marcus_bell",
+      "summary": "Marcus entered discreetly through the conservatory at 21:45 to collect a cash loan repayment.",
+      "reasonForHiding": "Did not want police scrutiny over unlicensed private lending.",
+      "relatedEvidenceIds": ["ev_muddy_bootprint"],
+      "relatedFactIds": ["fact_marcus_early_exit"],
+      "isRedHerring": true
+    }
+  ],
+  "decisiveDeductions": [
+    {
+      "id": "ded_tampered_clock",
+      "title": "Falsified Time of Death",
+      "conclusion": "The grandfather clock stopped at 22:18 when Arthur was attacked and was manually moved to 22:45, shattering Julian Knox's alibi.",
+      "requiredEvidenceIds": ["ev_shattered_pendulum"],
+      "requiredTestimonyIds": ["test_julian_alibi", "test_elena_chime"],
+      "requiredFactIds": ["fact_clock_tampering", "fact_clock_stopped_early"],
+      "disprovesCharacterIds": [],
+      "implicatesCharacterId": "char_julian_knox",
+      "points": 50
+    },
+    {
+      "id": "ded_workshop_audit",
+      "title": "Embezzlement Cover-Up & Study Trace",
+      "conclusion": "UV ledger forgeries and the oil-stained cufflink link Julian Knox directly to both motive and the study crime scene.",
+      "requiredEvidenceIds": ["ev_embezzlement_ledger", "ev_stained_cufflink"],
+      "requiredTestimonyIds": ["test_marcus_departure"],
+      "requiredFactIds": ["fact_uv_ledger_forgeries"],
+      "disprovesCharacterIds": ["char_marcus_bell", "char_elena_rostova"],
+      "implicatesCharacterId": "char_julian_knox",
+      "points": 50
+    }
+  ],
+  "proofConditions": {
+    "requiredCulpritId": "char_julian_knox",
+    "requiredMotiveId": "mot_embezzlement_coverup",
+    "requiredOpportunityEventId": "evt_study_assault",
+    "minimumSupportingEvidenceCount": 2,
+    "requiredEvidenceIds": [
+      "ev_shattered_pendulum",
+      "ev_embezzlement_ledger",
+      "ev_stained_cufflink"
+    ],
+    "requiredContradictoryTestimonyIds": ["test_julian_alibi"],
+    "requiredKeyEventIds": ["evt_study_assault", "evt_clock_tampering"],
+    "minimumDeductionScore": 70
+  },
+  "knowledgeGraph": {
+    "nodes": [
+      { "id": "node_char_julian", "type": "Character", "label": "Julian Knox", "refId": "char_julian_knox" },
+      { "id": "node_char_elena", "type": "Character", "label": "Elena Rostova", "refId": "char_elena_rostova" },
+      { "id": "node_char_marcus", "type": "Character", "label": "Marcus Bell", "refId": "char_marcus_bell" },
+      { "id": "node_loc_study", "type": "Location", "label": "Vance's Study", "refId": "loc_study" },
+      { "id": "node_loc_workshop", "type": "Location", "label": "Horology Workshop", "refId": "loc_workshop" },
+      { "id": "node_loc_conservatory", "type": "Location", "label": "Rain-Swept Conservatory", "refId": "loc_conservatory" },
+      { "id": "node_evt_assault", "type": "Event", "label": "Study Assault (22:18)", "refId": "evt_study_assault" },
+      { "id": "node_evt_tamper", "type": "Event", "label": "Clock Tampering (22:22)", "refId": "evt_clock_tampering" },
+      { "id": "node_ev_pendulum", "type": "Evidence", "label": "Shattered Pendulum", "refId": "ev_shattered_pendulum" },
+      { "id": "node_ev_ledger", "type": "Evidence", "label": "UV Workshop Ledger", "refId": "ev_embezzlement_ledger" },
+      { "id": "node_ev_cufflink", "type": "Evidence", "label": "Oil-Stained Cufflink", "refId": "ev_stained_cufflink" },
+      { "id": "node_ev_bootprint", "type": "Evidence", "label": "Muddy Bootprint", "refId": "ev_muddy_bootprint" },
+      { "id": "node_mot_coverup", "type": "Motive", "label": "Embezzlement Cover-Up", "refId": "mot_embezzlement_coverup" },
+      { "id": "node_test_julian", "type": "Testimony", "label": "Julian's 22:45 Chime Alibi", "refId": "test_julian_alibi" },
+      { "id": "node_ded_clock", "type": "Deduction", "label": "Falsified Time of Death", "refId": "ded_tampered_clock" }
+    ],
+    "edges": [
+      { "id": "edge_1", "source": "node_char_julian", "target": "node_evt_assault", "type": "WAS_PRESENT_AT", "weight": 1.0, "isHidden": true },
+      { "id": "edge_2", "source": "node_evt_assault", "target": "node_evt_tamper", "type": "OCCURRED_BEFORE", "weight": 1.0 },
+      { "id": "edge_3", "source": "node_ev_pendulum", "target": "node_test_julian", "type": "CONTRADICTS", "weight": 1.0 },
+      { "id": "edge_4", "source": "node_ev_ledger", "target": "node_mot_coverup", "type": "SUPPORTS", "weight": 0.95 },
+      { "id": "edge_5", "source": "node_ev_cufflink", "target": "node_char_julian", "type": "BELONGS_TO", "weight": 1.0 },
+      { "id": "edge_6", "source": "node_ev_cufflink", "target": "node_evt_assault", "type": "CONFIRMS", "weight": 0.9 },
+      { "id": "edge_7", "source": "node_ev_bootprint", "target": "node_char_marcus", "type": "BELONGS_TO", "weight": 0.8 },
+      { "id": "edge_8", "source": "node_ev_bootprint", "target": "node_evt_assault", "type": "RULES_OUT", "weight": 0.7 },
+      { "id": "edge_9", "source": "node_char_elena", "target": "node_ev_pendulum", "type": "KNOWS", "weight": 0.85 },
+      { "id": "edge_10", "source": "node_ded_clock", "target": "node_loc_study", "type": "RELATED_TO", "weight": 0.9 }
+    ]
+  }
+}

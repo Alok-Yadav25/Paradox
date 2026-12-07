@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paradox.local/schemas/validation.schema.json",
+  "title": "PARADOX Accusation & Case Validation Contracts",
+  "description": "Schemas for accusation submissions, evaluation results, and backend structural validation.",
+  "type": "object",
+  "$defs": {
+    "AccusationSubmission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "culpritId",
+        "motiveId",
+        "opportunityEventId",
+        "supportingEvidenceIds",
+        "contradictoryTestimonyIds",
+        "keyEventIds",
+        "explanation"
+      ],
+      "properties": {
+        "caseId": { "type": "string" },
+        "culpritId": { "type": "string", "minLength": 1 },
+        "motiveId": { "type": "string", "minLength": 1 },
+        "opportunityEventId": { "type": "string", "minLength": 1 },
+        "supportingEvidenceIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "contradictoryTestimonyIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "keyEventIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "explanation": { "type": "string", "minLength": 10, "maxLength": 2500 }
+      }
+    },
+    "EvaluationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "isCorrect",
+        "verdict",
+        "score",
+        "grade",
+        "culpritMatched",
+        "motiveMatched",
+        "opportunityMatched",
+        "matchedEvidenceIds",
+        "missingEvidenceIds",
+        "misleadingEvidenceUsedIds",
+        "matchedContradictionIds",
+        "matchedTimelineEventIds",
+        "xpAwarded",
+        "feedbackSummary",
+        "canonicalReveal"
+      ],
+      "properties": {
+        "isCorrect": { "type": "boolean" },
+        "verdict": {
+          "type": "string",
+          "enum": ["solved", "partial", "wrong_culprit", "insufficient_proof"]
+        },
+        "score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "grade": { "type": "string", "enum": ["S", "A", "B", "C", "D", "F"] },
+        "culpritMatched": { "type": "boolean" },
+        "motiveMatched": { "type": "boolean" },
+        "opportunityMatched": { "type": "boolean" },
+        "matchedEvidenceIds": { "type": "array", "items": { "type": "string" } },
+        "missingEvidenceIds": { "type": "array", "items": { "type": "string" } },
+        "misleadingEvidenceUsedIds": { "type": "array", "items": { "type": "string" } },
+        "matchedContradictionIds": { "type": "array", "items": { "type": "string" } },
+        "matchedTimelineEventIds": { "type": "array", "items": { "type": "string" } },
+        "xpAwarded": { "type": "integer", "minimum": 0 },
+        "feedbackSummary": { "type": "string", "minLength": 1 },
+        "canonicalReveal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["culpritId", "motiveSummary", "opportunitySummary", "keyRevealText"],
+          "properties": {
+            "culpritId": { "type": "string", "minLength": 1 },
+            "motiveSummary": { "type": "string", "minLength": 1 },
+            "opportunitySummary": { "type": "string", "minLength": 1 },
+            "keyRevealText": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "ValidationIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "path", "message", "severity"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "path": { "type": "string" },
+        "message": { "type": "string", "minLength": 1 },
+        "severity": { "type": "string", "enum": ["error", "warning"] }
+      }
+    },
+    "CaseValidationRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caseData"],
+      "properties": {
+        "caseData": { "type": "object", "additionalProperties": true },
+        "strictGraphChecks": { "type": "boolean", "default": true }
+      }
+    },
+    "CaseValidationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valid", "errors", "warnings", "metrics"],
+      "properties": {
+        "valid": { "type": "boolean" },
+        "errors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ValidationIssue" }
+        },
+        "warnings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ValidationIssue" }
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "suspectCount",
+            "evidenceCount",
+            "reachableEvidenceCount",
+            "decisiveDeductionCount",
+            "timelineEventCount",
+            "graphNodeCount",
+            "graphEdgeCount"
+          ],
+          "properties": {
+            "suspectCount": { "type": "integer", "minimum": 0 },
+            "evidenceCount": { "type": "integer", "minimum": 0 },
+            "reachableEvidenceCount": { "type": "integer", "minimum": 0 },
+            "decisiveDeductionCount": { "type": "integer", "minimum": 0 },
+            "timelineEventCount": { "type": "integer", "minimum": 0 },
+            "graphNodeCount": { "type": "integer", "minimum": 0 },
+            "graphEdgeCount": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    }
+  },
+  "$ref": "#/$defs/EvaluationResult"
+}

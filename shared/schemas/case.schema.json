@@ -1,0 +1,791 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paradox.local/schemas/case.schema.json",
+  "title": "PARADOX Case GroundTruth",
+  "description": "Immutable ground truth and mystery structure for a PARADOX case.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "caseId",
+    "seed",
+    "generatorVersion",
+    "schemaVersion",
+    "chapter",
+    "mode",
+    "difficulty",
+    "title",
+    "incident",
+    "victim",
+    "culpritId",
+    "motive",
+    "opportunity",
+    "characters",
+    "canonicalTimeline",
+    "locations",
+    "relationships",
+    "characterKnowledge",
+    "evidence",
+    "testimonies",
+    "innocentSecrets",
+    "decisiveDeductions",
+    "proofConditions",
+    "knowledgeGraph"
+  ],
+  "properties": {
+    "caseId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$"
+    },
+    "seed": {
+      "type": ["string", "integer"]
+    },
+    "generatorVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "chapter": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["story", "procedural", "daily", "custom"]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["standard", "detective", "inspector", "mastermind"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "synopsis": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "themePreset": {
+      "type": "string",
+      "enum": [
+        "midnight-noir",
+        "crimson-incident",
+        "winter-silence",
+        "archive",
+        "high-contrast"
+      ]
+    },
+    "incident": { "$ref": "#/$defs/Incident" },
+    "victim": { "$ref": "#/$defs/Victim" },
+    "culpritId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "motive": { "$ref": "#/$defs/Motive" },
+    "opportunity": { "$ref": "#/$defs/Opportunity" },
+    "characters": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/Character" }
+    },
+    "canonicalTimeline": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/TimelineEvent" }
+    },
+    "locations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/Location" }
+    },
+    "relationships": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Relationship" }
+    },
+    "characterKnowledge": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CharacterKnowledge" }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/Evidence" }
+    },
+    "testimonies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Testimony" }
+    },
+    "innocentSecrets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/InnocentSecret" }
+    },
+    "decisiveDeductions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/DecisiveDeduction" }
+    },
+    "proofConditions": { "$ref": "#/$defs/ProofConditions" },
+    "knowledgeGraph": { "$ref": "#/$defs/KnowledgeGraph" }
+  },
+  "$defs": {
+    "Vec3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "Incident": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "summary", "incidentType", "occurredAt", "locationId", "discoveryTime"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "incidentType": {
+          "type": "string",
+          "enum": ["homicide", "poisoning", "theft", "sabotage", "disappearance", "espionage"]
+        },
+        "occurredAt": { "type": "string", "minLength": 1 },
+        "locationId": { "type": "string", "minLength": 1 },
+        "discoveryTime": { "type": "string", "minLength": 1 },
+        "weather": { "type": "string" },
+        "atmosphereTags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "Victim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "age",
+        "occupation",
+        "background",
+        "causeOfDeath",
+        "timeOfDeathWindow",
+        "lastSeenLocationId",
+        "lastSeenAt"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "age": { "type": "integer", "minimum": 1, "maximum": 120 },
+        "occupation": { "type": "string", "minLength": 1 },
+        "background": { "type": "string", "minLength": 1 },
+        "causeOfDeath": { "type": "string", "minLength": 1 },
+        "timeOfDeathWindow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["earliest", "latest"],
+          "properties": {
+            "earliest": { "type": "string", "minLength": 1 },
+            "latest": { "type": "string", "minLength": 1 }
+          }
+        },
+        "lastSeenLocationId": { "type": "string", "minLength": 1 },
+        "lastSeenAt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Motive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "summary",
+        "detailedReasoning",
+        "targetCharacterId",
+        "supportingFactIds",
+        "relatedEvidenceIds"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "category": {
+          "type": "string",
+          "enum": ["financial", "blackmail", "revenge", "coverup", "inheritance", "professional", "ideological"]
+        },
+        "summary": { "type": "string", "minLength": 1 },
+        "detailedReasoning": { "type": "string", "minLength": 1 },
+        "targetCharacterId": { "type": "string", "minLength": 1 },
+        "supportingFactIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "relatedEvidenceIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "Opportunity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "eventId",
+        "locationId",
+        "windowStart",
+        "windowEnd",
+        "mechanism",
+        "accessMethod",
+        "alibiWeakness",
+        "corroboratingEvidenceIds"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "eventId": { "type": "string", "minLength": 1 },
+        "locationId": { "type": "string", "minLength": 1 },
+        "windowStart": { "type": "string", "minLength": 1 },
+        "windowEnd": { "type": "string", "minLength": 1 },
+        "mechanism": { "type": "string", "minLength": 1 },
+        "accessMethod": { "type": "string", "minLength": 1 },
+        "alibiWeakness": { "type": "string", "minLength": 1 },
+        "corroboratingEvidenceIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "Character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "age",
+        "occupation",
+        "background",
+        "personality",
+        "speakingStyle",
+        "emotionalState",
+        "initialTrust",
+        "stress",
+        "cooperation",
+        "publicTestimony",
+        "knownFactIds",
+        "hiddenSecretIds",
+        "outfitPalette",
+        "voicePitch"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "age": { "type": "integer", "minimum": 14, "maximum": 120 },
+        "occupation": { "type": "string", "minLength": 1 },
+        "background": { "type": "string", "minLength": 1 },
+        "personality": { "type": "string", "minLength": 1 },
+        "speakingStyle": { "type": "string", "minLength": 1 },
+        "emotionalState": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary", "intensity", "composure"],
+          "properties": {
+            "primary": {
+              "type": "string",
+              "enum": [
+                "calm",
+                "guarded",
+                "nervous",
+                "defensive",
+                "distressed",
+                "cooperative",
+                "hostile",
+                "calculating"
+              ]
+            },
+            "intensity": { "type": "number", "minimum": 0, "maximum": 100 },
+            "composure": { "type": "number", "minimum": 0, "maximum": 100 }
+          }
+        },
+        "initialTrust": { "type": "number", "minimum": 0, "maximum": 100 },
+        "stress": { "type": "number", "minimum": 0, "maximum": 100 },
+        "cooperation": { "type": "number", "minimum": 0, "maximum": 100 },
+        "publicTestimony": { "type": "string", "minLength": 1 },
+        "knownFactIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "hiddenSecretIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "outfitPalette": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary", "secondary", "accent"],
+          "properties": {
+            "primary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "secondary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+          }
+        },
+        "voicePitch": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+        "isSuspect": { "type": "boolean" }
+      }
+    },
+    "TimelineEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "timestamp",
+        "orderIndex",
+        "title",
+        "description",
+        "locationId",
+        "participantIds",
+        "isKeyEvent",
+        "visibility"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "timestamp": { "type": "string", "minLength": 1 },
+        "orderIndex": { "type": "integer", "minimum": 0 },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "locationId": { "type": "string", "minLength": 1 },
+        "participantIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "isKeyEvent": { "type": "boolean" },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "discoverable", "hidden"]
+        }
+      }
+    },
+    "Location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "zone",
+        "connectedLocationIds",
+        "unlockedByDefault"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "zone": { "type": "string", "minLength": 1 },
+        "scenePreset": { "type": "string" },
+        "connectedLocationIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "unlockedByDefault": { "type": "boolean" },
+        "unlockCondition": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "requiredEvidenceIds": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "requiredFactIds": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "ambientProfile": { "type": "string" },
+        "hotspotCoords": { "$ref": "#/$defs/Vec3" }
+      }
+    },
+    "Relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "fromCharacterId", "toCharacterId", "type", "description", "tensionLevel", "isPublic"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "fromCharacterId": { "type": "string", "minLength": 1 },
+        "toCharacterId": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "tensionLevel": { "type": "number", "minimum": 0, "maximum": 100 },
+        "isPublic": { "type": "boolean" }
+      }
+    },
+    "DisclosureRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["factId", "statement", "conditionType"],
+      "properties": {
+        "factId": { "type": "string", "minLength": 1 },
+        "statement": { "type": "string", "minLength": 1 },
+        "conditionType": {
+          "type": "string",
+          "enum": ["always", "trust_threshold", "stress_threshold", "evidence_presented", "contradiction_exposed"]
+        },
+        "requiredEvidenceIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "requiredFactIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "minTrust": { "type": "number", "minimum": 0, "maximum": 100 },
+        "minStress": { "type": "number", "minimum": 0, "maximum": 100 },
+        "contradictsTestimonyId": { "type": "string" },
+        "hintText": { "type": "string" }
+      }
+    },
+    "CharacterKnowledge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["characterId", "knownFactIds", "witnessedEventIds", "disclosureRules"],
+      "properties": {
+        "characterId": { "type": "string", "minLength": 1 },
+        "knownFactIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "witnessedEventIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "suspectedCharacterIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "disclosureRules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/DisclosureRule" }
+        }
+      }
+    },
+    "InspectableDetail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "detailText", "revealsFactIds"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "detailText": { "type": "string", "minLength": 1 },
+        "revealsFactIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "hotspotOffset": { "$ref": "#/$defs/Vec3" }
+      }
+    },
+    "Evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "category",
+        "description",
+        "locationId",
+        "discoveryCondition",
+        "inspectableDetails",
+        "forensicPuzzleType",
+        "forensicFindings",
+        "relatedEventIds",
+        "relatedCharacterIds",
+        "provenance",
+        "relatedDeductionIds",
+        "isMisleading",
+        "misleadingExplanation"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "category": {
+          "type": "string",
+          "enum": ["physical", "document", "digital", "forensic", "biological", "audio", "financial", "personal"]
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "locationId": { "type": "string", "minLength": 1 },
+        "discoveryCondition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["default", "inspect", "forensic", "testimony", "unlock"]
+            },
+            "requiredEvidenceIds": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "requiredFactIds": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "hotspotId": { "type": "string" }
+          }
+        },
+        "inspectableDetails": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/InspectableDetail" }
+        },
+        "forensicPuzzleType": {
+          "type": "string",
+          "enum": [
+            "none",
+            "uv_scan",
+            "fingerprint",
+            "cipher",
+            "audio_spectrum",
+            "timeline_align",
+            "chemical_trace",
+            "document_compare"
+          ]
+        },
+        "forensicFindings": { "type": "string" },
+        "relatedEventIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "relatedCharacterIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "provenance": { "type": "string", "minLength": 1 },
+        "relatedDeductionIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "isMisleading": { "type": "boolean" },
+        "misleadingExplanation": { "type": ["string", "null"] }
+      }
+    },
+    "Testimony": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "characterId",
+        "statement",
+        "claimedTimelineEventIds",
+        "claimedLocationId",
+        "claimedTimeWindow",
+        "isTruthful",
+        "contradictionIds",
+        "contradictedByEvidenceIds"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "characterId": { "type": "string", "minLength": 1 },
+        "statement": { "type": "string", "minLength": 1 },
+        "claimedTimelineEventIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "claimedLocationId": { "type": "string", "minLength": 1 },
+        "claimedTimeWindow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start", "end"],
+          "properties": {
+            "start": { "type": "string", "minLength": 1 },
+            "end": { "type": "string", "minLength": 1 }
+          }
+        },
+        "isTruthful": { "type": "boolean" },
+        "contradictionIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "contradictedByEvidenceIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "topicTags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "InnocentSecret": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "characterId",
+        "summary",
+        "reasonForHiding",
+        "relatedEvidenceIds",
+        "relatedFactIds",
+        "isRedHerring"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "characterId": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "reasonForHiding": { "type": "string", "minLength": 1 },
+        "relatedEvidenceIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "relatedFactIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "isRedHerring": { "type": "boolean" }
+      }
+    },
+    "DecisiveDeduction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "conclusion",
+        "requiredEvidenceIds",
+        "requiredTestimonyIds",
+        "requiredFactIds",
+        "disprovesCharacterIds",
+        "implicatesCharacterId",
+        "points"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "conclusion": { "type": "string", "minLength": 1 },
+        "requiredEvidenceIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "requiredTestimonyIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "requiredFactIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "disprovesCharacterIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "implicatesCharacterId": { "type": ["string", "null"] },
+        "points": { "type": "number", "minimum": 0 }
+      }
+    },
+    "ProofConditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requiredCulpritId",
+        "requiredMotiveId",
+        "requiredOpportunityEventId",
+        "minimumSupportingEvidenceCount",
+        "requiredEvidenceIds",
+        "requiredContradictoryTestimonyIds",
+        "requiredKeyEventIds",
+        "minimumDeductionScore"
+      ],
+      "properties": {
+        "requiredCulpritId": { "type": "string", "minLength": 1 },
+        "requiredMotiveId": { "type": "string", "minLength": 1 },
+        "requiredOpportunityEventId": { "type": "string", "minLength": 1 },
+        "minimumSupportingEvidenceCount": { "type": "integer", "minimum": 1 },
+        "requiredEvidenceIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "requiredContradictoryTestimonyIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "requiredKeyEventIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "minimumDeductionScore": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "GraphNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "label", "refId"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "Character",
+            "Evidence",
+            "Location",
+            "Event",
+            "Motive",
+            "Testimony",
+            "Relationship",
+            "Deduction"
+          ]
+        },
+        "label": { "type": "string", "minLength": 1 },
+        "refId": { "type": "string", "minLength": 1 },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "GraphEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "target", "type"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "target": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "KNOWS",
+            "WAS_PRESENT_AT",
+            "CONTRADICTS",
+            "SUPPORTS",
+            "BELONGS_TO",
+            "RELATED_TO",
+            "OCCURRED_BEFORE",
+            "CONFIRMS",
+            "RULES_OUT"
+          ]
+        },
+        "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "label": { "type": "string" },
+        "isHidden": { "type": "boolean" }
+      }
+    },
+    "KnowledgeGraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodes", "edges"],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/GraphNode" }
+        },
+        "edges": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/GraphEdge" }
+        }
+      }
+    }
+  }
+}

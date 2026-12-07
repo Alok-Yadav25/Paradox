@@ -1,0 +1,46 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+backend/.venv/
+**/node_modules/
+
+# Build outputs
+dist/
+frontend/dist/
+frontend/dist-ssr/
+*.tsbuildinfo
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# Local SQLite databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Test & coverage artifacts
+playwright-report/
+frontend/playwright-report/
+blob-report/
+test-results/
+frontend/test-results/
+coverage/
+frontend/coverage/
+.pytest_cache/
+.hypothesis/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.ruff_cache/
+
+# Vite & editor/OS files
+.vite/
+.DS_Store
+*.log
+npm-debug.log*

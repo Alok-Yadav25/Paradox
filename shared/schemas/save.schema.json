@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paradox.local/schemas/save.schema.json",
+  "title": "PARADOX Save Game & Export Bundle",
+  "description": "Local IndexedDB save slot and JSON export/import schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "saveId",
+    "slotType",
+    "slotIndex",
+    "savedAt",
+    "playTimeSeconds",
+    "caseId",
+    "caseTitle",
+    "caseSeed",
+    "mode",
+    "difficulty",
+    "currentPhase",
+    "currentLocationId",
+    "discoveredEvidenceIds",
+    "inspectedEvidenceIds",
+    "solvedForensicIds",
+    "discoveredFactIds",
+    "unlockedLocationIds",
+    "unlockedDeductionIds",
+    "pinnedEvidenceIds",
+    "characterStates",
+    "boardLayout",
+    "notes",
+    "dialogueHistory"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "saveId": { "type": "string", "minLength": 1 },
+    "slotType": { "type": "string", "enum": ["auto", "manual"] },
+    "slotIndex": { "type": "integer", "minimum": 0, "maximum": 20 },
+    "savedAt": { "type": "string", "minLength": 1 },
+    "playTimeSeconds": { "type": "number", "minimum": 0 },
+    "caseId": { "type": "string", "minLength": 1 },
+    "caseTitle": { "type": "string", "minLength": 1 },
+    "caseSeed": { "type": ["string", "integer"] },
+    "mode": { "type": "string", "enum": ["story", "procedural", "daily", "custom"] },
+    "difficulty": { "type": "string", "enum": ["standard", "detective", "inspector", "mastermind"] },
+    "currentPhase": {
+      "type": "string",
+      "enum": ["briefing", "investigation", "interrogation", "deduction", "accusation", "resolved"]
+    },
+    "currentLocationId": { "type": "string", "minLength": 1 },
+    "discoveredEvidenceIds": { "type": "array", "items": { "type": "string" } },
+    "inspectedEvidenceIds": { "type": "array", "items": { "type": "string" } },
+    "solvedForensicIds": { "type": "array", "items": { "type": "string" } },
+    "discoveredFactIds": { "type": "array", "items": { "type": "string" } },
+    "unlockedLocationIds": { "type": "array", "items": { "type": "string" } },
+    "unlockedDeductionIds": { "type": "array", "items": { "type": "string" } },
+    "pinnedEvidenceIds": { "type": "array", "items": { "type": "string" } },
+    "characterStates": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/CharacterSaveState" }
+    },
+    "boardLayout": { "$ref": "#/$defs/BoardLayout" },
+    "notes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/PlayerNote" }
+    },
+    "dialogueHistory": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/DialogueEntry" }
+    },
+    "accusationDraft": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "checksum": { "type": "string" }
+  },
+  "$defs": {
+    "CharacterSaveState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trust", "stress", "cooperation", "emotionalState", "disclosedFactIds", "interviewCount"],
+      "properties": {
+        "trust": { "type": "number", "minimum": 0, "maximum": 100 },
+        "stress": { "type": "number", "minimum": 0, "maximum": 100 },
+        "cooperation": { "type": "number", "minimum": 0, "maximum": 100 },
+        "emotionalState": { "type": "string", "minLength": 1 },
+        "disclosedFactIds": { "type": "array", "items": { "type": "string" } },
+        "interviewCount": { "type": "integer", "minimum": 0 },
+        "lastTopic": { "type": "string" }
+      }
+    },
+    "BoardLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodes", "edges"],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "position", "nodeType", "refId"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "position": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x", "y"],
+                "properties": {
+                  "x": { "type": "number" },
+                  "y": { "type": "number" }
+                }
+              },
+              "nodeType": { "type": "string", "minLength": 1 },
+              "refId": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "source", "target"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "source": { "type": "string", "minLength": 1 },
+              "target": { "type": "string", "minLength": 1 },
+              "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "PlayerNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "body", "linkedEntityIds", "updatedAt"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 4000 },
+        "linkedEntityIds": { "type": "array", "items": { "type": "string" } },
+        "updatedAt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "DialogueEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "characterId", "speaker", "text", "timestamp"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "characterId": { "type": "string", "minLength": 1 },
+        "speaker": { "type": "string", "enum": ["player", "character", "system"] },
+        "text": { "type": "string", "minLength": 1 },
+        "timestamp": { "type": "string", "minLength": 1 },
+        "presentedEvidenceIds": { "type": "array", "items": { "type": "string" } },
+        "disclosedFactIds": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+@import '@fontsource/cinzel/400.css';
+@import '@fontsource/cinzel/600.css';
+@import '@fontsource/cinzel/700.css';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+
+@import 'tailwindcss';
+@import './tokens.css';
+@import './themes.css';
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg-primary);
+    background-image: var(--gradient-noir-backdrop);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  .font-mono-code {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  ::selection {
+    background-color: rgba(184, 155, 101, 0.34);
+    color: #e9e3d8;
+  }
+}
+
+/* Noir Surface Utilities */
+.noir-panel {
+  background: var(--gradient-panel-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-dossier);
+  border-radius: var(--radius-lg);
+}
+
+.noir-panel-brass {
+  background: var(--gradient-panel-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-dossier), var(--shadow-brass-glow);
+  border-radius: var(--radius-lg);
+}
+
+.high-contrast .noir-panel,
+.high-contrast .noir-panel-brass {
+  border-width: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent-highlight);
+  color: #0a0b0f;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}

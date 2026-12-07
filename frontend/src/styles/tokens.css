@@ -1,0 +1,108 @@
+/* PARADOX — Design Tokens (Section 19 Canonical Palette, Typography, Spacing & Elevation) */
+
+:root {
+  /* Core Section 19 Palette */
+  --color-obsidian: #0a0b0f;
+  --color-surface-elevated: #101218;
+  --color-surface-card: #171d29;
+  --color-slate-border: #252c36;
+  --color-brass: #b89b65;
+  --color-parchment-gold: #d7be91;
+  --color-crimson: #8f303b;
+  --color-forensic-teal: #527d87;
+  --color-ivory: #e9e3d8;
+  --color-slate-muted: #969ba8;
+
+  /* Semantic Aliases */
+  --bg-primary: var(--color-obsidian);
+  --bg-secondary: var(--color-surface-elevated);
+  --bg-panel: var(--color-surface-card);
+  --bg-interactive: #1d2432;
+  --border-subtle: var(--color-slate-border);
+  --border-strong: rgba(184, 155, 101, 0.36);
+
+  --text-primary: var(--color-ivory);
+  --text-secondary: var(--color-slate-muted);
+  --text-accent: var(--color-parchment-gold);
+
+  --accent-primary: var(--color-brass);
+  --accent-highlight: var(--color-parchment-gold);
+  --accent-danger: var(--color-crimson);
+  --accent-info: var(--color-forensic-teal);
+  --accent-success: #5d8a6b;
+
+  /* Atmospheric Gradients */
+  --gradient-noir-backdrop:
+    radial-gradient(
+      ellipse 80% 60% at 50% 15%,
+      rgba(23, 29, 41, 0.72) 0%,
+      rgba(16, 18, 24, 0.92) 52%,
+      #0a0b0f 100%
+    ),
+    linear-gradient(180deg, #101218 0%, #0a0b0f 100%);
+
+  --gradient-panel-surface: linear-gradient(
+    155deg,
+    rgba(23, 29, 41, 0.96) 0%,
+    rgba(16, 18, 24, 0.98) 65%,
+    rgba(10, 11, 15, 0.99) 100%
+  );
+
+  --gradient-brass-sheen: linear-gradient(135deg, #b89b65 0%, #d7be91 48%, #9c804e 100%);
+
+  --gradient-crimson-veil: radial-gradient(
+    circle at 75% 20%,
+    rgba(143, 48, 59, 0.24) 0%,
+    rgba(10, 11, 15, 0) 65%
+  );
+
+  --gradient-forensic-glow: radial-gradient(
+    circle at 50% 50%,
+    rgba(82, 125, 135, 0.22) 0%,
+    rgba(10, 11, 15, 0) 70%
+  );
+
+  --gradient-vignette: radial-gradient(
+    circle at 50% 45%,
+    transparent 38%,
+    rgba(10, 11, 15, 0.88) 100%
+  );
+
+  /* Typography Families (Local @fontsource bundles) */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Accessibility Text Scale Factor */
+  --paradox-text-scale: 1;
+
+  /* Fluid clamp() Typography Scale */
+  --text-display: calc(clamp(2.125rem, 3.8vw + 1rem, 4.25rem) * var(--paradox-text-scale));
+  --text-h1: calc(clamp(1.625rem, 2.2vw + 0.85rem, 2.75rem) * var(--paradox-text-scale));
+  --text-h2: calc(clamp(1.3rem, 1.4vw + 0.75rem, 2rem) * var(--paradox-text-scale));
+  --text-h3: calc(clamp(1.075rem, 0.8vw + 0.75rem, 1.4rem) * var(--paradox-text-scale));
+  --text-body: calc(clamp(0.95rem, 0.35vw + 0.85rem, 1.08rem) * var(--paradox-text-scale));
+  --text-sm: calc(clamp(0.8125rem, 0.25vw + 0.75rem, 0.92rem) * var(--paradox-text-scale));
+  --text-xs: calc(clamp(0.72rem, 0.15vw + 0.68rem, 0.8rem) * var(--paradox-text-scale));
+  --text-mono: calc(clamp(0.78rem, 0.2vw + 0.72rem, 0.88rem) * var(--paradox-text-scale));
+
+  /* Radii & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+
+  --shadow-dossier: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(215, 190, 145, 0.08);
+  --shadow-brass-glow: 0 0 24px rgba(184, 155, 101, 0.22);
+  --shadow-crimson-glow: 0 0 24px rgba(143, 48, 59, 0.32);
+
+  /* Motion Timing */
+  --ease-noir: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+
+  /* Focus Ring */
+  --focus-ring: 0 0 0 2px #0a0b0f, 0 0 0 4px #d7be91;
+}
