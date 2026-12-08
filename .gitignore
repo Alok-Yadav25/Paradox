@@ -44,3 +44,6 @@ __pycache__/
 .DS_Store
 *.log
 npm-debug.log*
+
+# Project-local package caches
+.cache/

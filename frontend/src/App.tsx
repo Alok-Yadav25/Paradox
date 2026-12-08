@@ -1,109 +1,123 @@
-import { useEffect, useState } from 'react';
-import { apiClient } from './services/apiClient';
-import { applyDomAccessibilityPreferences, useSettingsStore } from './stores/useSettingsStore';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MotionConfig } from 'motion/react';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { SubtitleBanner } from './components/SubtitleBanner';
+import { useReducedMotion } from './hooks/useReducedMotion';
 import { useProfileStore } from './stores/useProfileStore';
-import type { ThemePreset } from './game/core/types';
+import { applyDomAccessibilityPreferences, useSettingsStore } from './stores/useSettingsStore';
 
-const THEME_OPTIONS: Array<{ id: ThemePreset; label: string }> = [
-  { id: 'midnight-noir', label: 'Midnight Noir' },
-  { id: 'crimson-incident', label: 'Crimson Incident' },
-  { id: 'winter-silence', label: 'Winter Silence' },
-  { id: 'archive', label: 'Archive' },
-  { id: 'high-contrast', label: 'High Contrast' },
-];
+const CaseArchivePage = lazy(() =>
+  import('./app/CaseArchivePage').then((module) => ({ default: module.CaseArchivePage })),
+);
+const CreditsPage = lazy(() =>
+  import('./app/CreditsPage').then((module) => ({ default: module.CreditsPage })),
+);
+const LandingPage = lazy(() =>
+  import('./app/LandingPage').then((module) => ({ default: module.LandingPage })),
+);
+const MainMenuPage = lazy(() =>
+  import('./app/MainMenuPage').then((module) => ({ default: module.MainMenuPage })),
+);
+const PlaySessionPage = lazy(() =>
+  import('./app/PlaySessionPage').then((module) => ({ default: module.PlaySessionPage })),
+);
+const ProfilePage = lazy(() =>
+  import('./app/ProfilePage').then((module) => ({ default: module.ProfilePage })),
+);
+const SandboxCreatorPage = lazy(() =>
+  import('./app/SandboxCreatorPage').then((module) => ({ default: module.SandboxCreatorPage })),
+);
+const SettingsPage = lazy(() =>
+  import('./app/SettingsPage').then((module) => ({ default: module.SettingsPage })),
+);
 
-export function App() {
+const HelpPage = lazy(() =>
+  import('./app/HelpPage').then((module) => ({ default: module.HelpPage })),
+);
+
+function createQueryClient(): QueryClient {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: false,
+        refetchOnWindowFocus: false,
+        staleTime: 15_000,
+      },
+    },
+  });
+}
+
+/**
+ * Router-agnostic application shell so Vitest suites can mount `AppShell` inside
+ * a `MemoryRouter` while `App` wraps it with `BrowserRouter` for production.
+ */
+export function AppShell() {
   const themePreset = useSettingsStore((s) => s.themePreset);
   const highContrast = useSettingsStore((s) => s.highContrast);
-  const reducedMotion = useSettingsStore((s) => s.reducedMotion);
+  const reducedMotionSetting = useSettingsStore((s) => s.reducedMotion);
   const textScale = useSettingsStore((s) => s.textScale);
-  const setThemePreset = useSettingsStore((s) => s.setThemePreset);
   const hydrateSettings = useSettingsStore((s) => s.hydrateSettings);
   const hydrateProfile = useProfileStore((s) => s.hydrateProfile);
-  const detectiveRank = useProfileStore((s) => s.rank);
+  const { motionConfigMode } = useReducedMotion();
 
-  const [backendOnline, setBackendOnline] = useState(false);
+  const [queryClient] = useState(createQueryClient);
 
   useEffect(() => {
     void hydrateSettings();
     void hydrateProfile();
-    void apiClient.checkHealth().then((status) => setBackendOnline(status.online));
   }, [hydrateSettings, hydrateProfile]);
 
   useEffect(() => {
-    applyDomAccessibilityPreferences({ themePreset, highContrast, reducedMotion, textScale });
-  }, [themePreset, highContrast, reducedMotion, textScale]);
+    applyDomAccessibilityPreferences({
+      themePreset,
+      highContrast,
+      reducedMotion: reducedMotionSetting,
+      textScale,
+    });
+  }, [themePreset, highContrast, reducedMotionSetting, textScale]);
 
   return (
-    <div className="min-h-screen flex flex-col justify-between px-6 py-10 max-w-5xl mx-auto">
-      <a className="skip-link" href="#main-content">
-        Skip to investigation workspace
-      </a>
-
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
-        <div>
-          <p className="font-mono-code uppercase tracking-[0.2em] text-[var(--accent-primary)]">
-            Case System v1.0 · {detectiveRank}
-          </p>
-          <h1 className="font-display mt-1 font-semibold" style={{ fontSize: 'var(--text-h1)' }}>
-            PARADOX — The Art of Deception
-          </h1>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <span
-            className="font-mono-code px-3 py-1 rounded border text-xs"
-            style={{
-              borderColor: backendOnline ? 'var(--accent-info)' : 'var(--border-strong)',
-              color: backendOnline ? 'var(--accent-info)' : 'var(--accent-highlight)',
-            }}
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <MotionConfig reducedMotion={motionConfigMode}>
+          <a className="skip-link" href="#main-content">
+            Skip to main content
+          </a>
+          <Suspense
+            fallback={
+              <main id="main-content" className="min-h-screen flex items-center justify-center">
+                <p role="status" className="font-mono-code text-[var(--accent-highlight)]">
+                  Opening Bureau files…
+                </p>
+              </main>
+            }
           >
-            {backendOnline ? 'FASTAPI CONNECTED' : 'LOCAL OFFLINE MODE'}
-          </span>
-        </div>
-      </header>
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/menu" element={<MainMenuPage />} />
+              <Route path="/cases" element={<CaseArchivePage />} />
+              <Route path="/play" element={<PlaySessionPage />} />
+              <Route path="/sandbox" element={<SandboxCreatorPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/help" element={<HelpPage />} />
+              <Route path="/credits" element={<CreditsPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+          <SubtitleBanner />
+        </MotionConfig>
+      </QueryClientProvider>
+    </ErrorBoundary>
+  );
+}
 
-      <main id="main-content" className="my-10 noir-panel-brass p-8">
-        <p className="font-editorial italic text-xl text-[var(--accent-highlight)]">
-          “Every alibi leaves a fracture in time.”
-        </p>
-        <p className="mt-4 text-[var(--text-secondary)] max-w-2xl">
-          Foundation scaffold active. Shared Draft 2020-12 contracts, deterministic Mulberry32 PRNG,
-          typed KnowledgeGraph engine, Dexie IndexedDB persistence, and Section 19 design tokens are
-          initialized and ready for investigation modules.
-        </p>
-
-        <div
-          className="mt-6 flex flex-wrap gap-2"
-          role="group"
-          aria-label="Atmosphere theme presets"
-        >
-          {THEME_OPTIONS.map((option) => {
-            const active = themePreset === option.id;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                onClick={() => setThemePreset(option.id)}
-                aria-pressed={active}
-                className="px-3 py-1.5 rounded text-sm font-medium border transition-colors cursor-pointer"
-                style={{
-                  backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-interactive)',
-                  color: active ? '#0A0B0F' : 'var(--text-primary)',
-                  borderColor: active ? 'var(--accent-highlight)' : 'var(--border-subtle)',
-                }}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
-      </main>
-
-      <footer className="border-t border-[var(--border-subtle)] pt-4 flex justify-between text-xs text-[var(--text-secondary)] font-mono-code">
-        <span>PARADOX FOUNDATION SHELL</span>
-        <span>THEME: {themePreset.toUpperCase()}</span>
-      </footer>
-    </div>
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }

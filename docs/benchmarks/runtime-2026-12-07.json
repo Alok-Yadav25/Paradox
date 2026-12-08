@@ -1,0 +1,78 @@
+{
+  "browser": "159.0.8154.6",
+  "measuredAt": "2026-12-07T16:48:57.183Z",
+  "samples": [
+    {
+      "device": "desktop",
+      "quality": "high",
+      "averageRafFps": 60.1,
+      "p95RafMs": 16.8,
+      "backingSize": [
+        1439,
+        654
+      ],
+      "cssSize": [
+        823,
+        374
+      ],
+      "jsHeapBytes": 22240010,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "frames": 120,
+      "errors": []
+    },
+    {
+      "device": "desktop",
+      "quality": "low",
+      "averageRafFps": 60.1,
+      "p95RafMs": 16.8,
+      "backingSize": [
+        822,
+        374
+      ],
+      "cssSize": [
+        823,
+        374
+      ],
+      "jsHeapBytes": 25542616,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "frames": 120,
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "quality": "high",
+      "averageRafFps": 60.1,
+      "p95RafMs": 16.7,
+      "backingSize": [
+        664,
+        525
+      ],
+      "cssSize": [
+        380,
+        300
+      ],
+      "jsHeapBytes": 21250312,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "frames": 120,
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "quality": "low",
+      "averageRafFps": 60,
+      "p95RafMs": 16.7,
+      "backingSize": [
+        379,
+        300
+      ],
+      "cssSize": [
+        380,
+        300
+      ],
+      "jsHeapBytes": 28073658,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "frames": 120,
+      "errors": []
+    }
+  ]
+}

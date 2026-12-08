@@ -10,7 +10,7 @@ import type {
 } from '../game/core/types';
 
 export const MAX_EXPORT_IMPORT_BYTES = 2 * 1024 * 1024; // 2 MB guard
-export const SAVE_SCHEMA_VERSION = '1.0.0';
+export const SAVE_SCHEMA_VERSION = '1.1.0';
 
 export interface ProfileRecord {
   id: string;
@@ -94,7 +94,7 @@ export function createParadoxDb(name: string): ParadoxDatabase {
  * Computes a deterministic integrity checksum over canonical save fields
  * so corrupt or manually mangled saves are safely detected on load.
  */
-export function computeSaveChecksum(save: Omit<SaveGameFile, 'checksum'>): string {
+function computeLegacySaveChecksum(save: Omit<SaveGameFile, 'checksum'>): string {
   const canonicalPayload = JSON.stringify({
     schemaVersion: save.schemaVersion,
     saveId: save.saveId,
@@ -122,6 +122,11 @@ export function computeSaveChecksum(save: Omit<SaveGameFile, 'checksum'>): strin
   return `px1-${primaryHash}-${lengthTag}`;
 }
 
+export function computeSaveChecksum(save: Omit<SaveGameFile, 'checksum'>): string {
+  const payload = JSON.stringify(save);
+  return `px2-${hashSeed(payload).toString(16).padStart(8, '0')}-${payload.length.toString(16)}`;
+}
+
 export function attachSaveChecksum(save: SaveGameFile): SaveGameFile {
   const { checksum: _ignored, ...withoutChecksum } = save;
   return {
@@ -139,7 +144,11 @@ export function verifySaveIntegrity(save: SaveGameFile): boolean {
     return true;
   }
   const { checksum, ...withoutChecksum } = save;
-  return computeSaveChecksum(withoutChecksum) === checksum;
+  return (
+    (checksum.startsWith('px1-')
+      ? computeLegacySaveChecksum(withoutChecksum)
+      : computeSaveChecksum(withoutChecksum)) === checksum
+  );
 }
 
 function isQuotaExceededError(err: unknown): boolean {

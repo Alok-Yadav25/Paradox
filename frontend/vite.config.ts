@@ -11,6 +11,7 @@ export default defineConfig(({ mode }) => {
   const apiTarget = env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
 
   return {
+    envDir: path.resolve(__dirname, '..'),
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
@@ -43,6 +44,9 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks(id) {
             if (!id.includes('node_modules')) return undefined;
+            if (id.includes('/zustand/') || id.includes('/use-sync-external-store/')) {
+              return 'state-vendor';
+            }
             if (
               id.includes('/three/') ||
               id.includes('/@react-three/') ||
@@ -53,7 +57,11 @@ export default defineConfig(({ mode }) => {
             if (id.includes('/@xyflow/')) {
               return 'flow-vendor';
             }
-            if (id.includes('/motion/') || id.includes('/framer-motion/') || id.includes('/gsap/')) {
+            if (
+              id.includes('/motion/') ||
+              id.includes('/framer-motion/') ||
+              id.includes('/gsap/')
+            ) {
               return 'motion-vendor';
             }
             if (id.includes('/howler/')) {

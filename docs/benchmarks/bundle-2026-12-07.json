@@ -1,0 +1,240 @@
+{
+  "javascriptBytes": 2783793,
+  "chunks": [
+    {
+      "file": "three-vendor-CmtKvOSK.js",
+      "bytes": 1065678,
+      "gzipBytes": 291579
+    },
+    {
+      "file": "index-CPnEaRsA.js",
+      "bytes": 278682,
+      "gzipBytes": 85197
+    },
+    {
+      "file": "react-vendor-DgmIOpp5.js",
+      "bytes": 261821,
+      "gzipBytes": 83050
+    },
+    {
+      "file": "flow-vendor-CC8L3W9v.js",
+      "bytes": 247921,
+      "gzipBytes": 85454
+    },
+    {
+      "file": "motion-vendor-61I3DnTX.js",
+      "bytes": 220221,
+      "gzipBytes": 79565
+    },
+    {
+      "file": "PlaySessionPage-CmswlDLV.js",
+      "bytes": 212621,
+      "gzipBytes": 56155
+    },
+    {
+      "file": "mystery.worker-Cs3qZLrp.js",
+      "bytes": 138951,
+      "gzipBytes": 41706
+    },
+    {
+      "file": "campaignPacks-DmdPi87e.js",
+      "bytes": 60750,
+      "gzipBytes": 18655
+    },
+    {
+      "file": "SceneCanvasRuntime-DT4Nv9d3.js",
+      "bytes": 43882,
+      "gzipBytes": 10217
+    },
+    {
+      "file": "audio-vendor-C3MesOSi.js",
+      "bytes": 36141,
+      "gzipBytes": 9717
+    },
+    {
+      "file": "SceneViewport-BxlvI26s.js",
+      "bytes": 30873,
+      "gzipBytes": 10729
+    },
+    {
+      "file": "LandingPage-B8po6Lw_.js",
+      "bytes": 26937,
+      "gzipBytes": 7280
+    },
+    {
+      "file": "SandboxCreatorPage-DrjfW41k.js",
+      "bytes": 19556,
+      "gzipBytes": 5207
+    },
+    {
+      "file": "CaseArchivePage-CjNqI4wy.js",
+      "bytes": 17696,
+      "gzipBytes": 5039
+    },
+    {
+      "file": "ProfilePage-CxVLMHEn.js",
+      "bytes": 12466,
+      "gzipBytes": 3657
+    },
+    {
+      "file": "AccessibilityBar-BUj-9A3G.js",
+      "bytes": 12281,
+      "gzipBytes": 4130
+    },
+    {
+      "file": "NoirCharacter3D-m-5QApSb.js",
+      "bytes": 12131,
+      "gzipBytes": 3237
+    },
+    {
+      "file": "SaveSlotModal-CqmFxZr4.js",
+      "bytes": 10912,
+      "gzipBytes": 3543
+    },
+    {
+      "file": "useGameStore-CagaBWmT.js",
+      "bytes": 10441,
+      "gzipBytes": 3199
+    },
+    {
+      "file": "SettingsPage-CL5x7de1.js",
+      "bytes": 10064,
+      "gzipBytes": 3209
+    },
+    {
+      "file": "CaseReconstructionCinema-Cr_iIO30.js",
+      "bytes": 8914,
+      "gzipBytes": 2996
+    },
+    {
+      "file": "CreditsPage-DQTL9VhA.js",
+      "bytes": 7891,
+      "gzipBytes": 2641
+    },
+    {
+      "file": "EvidenceInspectorCanvas-DZl-Apfw.js",
+      "bytes": 5801,
+      "gzipBytes": 1765
+    },
+    {
+      "file": "MainMenuPage-D1rTV7CI.js",
+      "bytes": 5658,
+      "gzipBytes": 2420
+    },
+    {
+      "file": "apiClient-dpRA4T1H.js",
+      "bytes": 4523,
+      "gzipBytes": 1707
+    },
+    {
+      "file": "ProjectedHtml-COUfL4l4.js",
+      "bytes": 3430,
+      "gzipBytes": 1643
+    },
+    {
+      "file": "GameTopNav-C4ujubTm.js",
+      "bytes": 2950,
+      "gzipBytes": 1282
+    },
+    {
+      "file": "shield-exclamation-point-D_z8mXhC.js",
+      "bytes": 2063,
+      "gzipBytes": 923
+    },
+    {
+      "file": "ReconstructionStage3D-D4a0lW-s.js",
+      "bytes": 1927,
+      "gzipBytes": 1019
+    },
+    {
+      "file": "useAudioSync-BkEIkJzT.js",
+      "bytes": 1774,
+      "gzipBytes": 793
+    },
+    {
+      "file": "resolveCaseFromSave-n9zh55xo.js",
+      "bytes": 1290,
+      "gzipBytes": 717
+    },
+    {
+      "file": "themePresets-DRtFd5Yi.js",
+      "bytes": 1099,
+      "gzipBytes": 584
+    },
+    {
+      "file": "upload-rwKBLsWU.js",
+      "bytes": 1062,
+      "gzipBytes": 492
+    },
+    {
+      "file": "cpu-nYsBEUYS.js",
+      "bytes": 676,
+      "gzipBytes": 311
+    },
+    {
+      "file": "layers-DM58p-iQ.js",
+      "bytes": 624,
+      "gzipBytes": 335
+    },
+    {
+      "file": "sparkles-iLOESuEo.js",
+      "bytes": 546,
+      "gzipBytes": 314
+    },
+    {
+      "file": "WebGLResourceDisposer-CjyDCErM.js",
+      "bytes": 541,
+      "gzipBytes": 328
+    },
+    {
+      "file": "folder-plus-CX6Xp6EI.js",
+      "bytes": 518,
+      "gzipBytes": 321
+    },
+    {
+      "file": "trash-DTfNykMp.js",
+      "bytes": 380,
+      "gzipBytes": 250
+    },
+    {
+      "file": "shield-check-BSUkBKR0.js",
+      "bytes": 354,
+      "gzipBytes": 271
+    },
+    {
+      "file": "book-open-BVDHY8GP.js",
+      "bytes": 336,
+      "gzipBytes": 250
+    },
+    {
+      "file": "award-CAonKdb7.js",
+      "bytes": 303,
+      "gzipBytes": 244
+    },
+    {
+      "file": "copy-lm3jSPeB.js",
+      "bytes": 265,
+      "gzipBytes": 226
+    },
+    {
+      "file": "circle-check-DNd_4Ak-.js",
+      "bytes": 244,
+      "gzipBytes": 208
+    },
+    {
+      "file": "play-bPb3Bo7X.js",
+      "bytes": 224,
+      "gzipBytes": 197
+    },
+    {
+      "file": "x-nETmfZXZ.js",
+      "bytes": 188,
+      "gzipBytes": 172
+    },
+    {
+      "file": "plus-D75QE4le.js",
+      "bytes": 187,
+      "gzipBytes": 171
+    }
+  ]
+}

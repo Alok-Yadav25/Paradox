@@ -1,0 +1,1123 @@
+{
+  "caseId": "ch02_silent_gallery",
+  "seed": "paradox-chapter-02-silent-gallery",
+  "generatorVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "chapter": 2,
+  "mode": "story",
+  "difficulty": "detective",
+  "title": "Chapter II — The Silent Gallery",
+  "subtitle": "A vanished canvas, a poisoned restoration mist, and an altered security loop.",
+  "synopsis": "Edmund Blackwood was found dead inside Ledger Office after 22:18. 5 insiders remain within the cordoned premises—expose the falsified alibi and trace the real motive.",
+  "themePreset": "archive",
+  "incident": {
+    "id": "inc_ch02_silent_gallery",
+    "title": "The Varnished Lie",
+    "summary": "Edmund Blackwood suffered aerosolized toxin concealed inside a restoration atomizer inside Ledger Office.",
+    "incidentType": "poisoning",
+    "occurredAt": "22:18",
+    "locationId": "loc_corporate_1",
+    "discoveryTime": "23:05",
+    "weather": "Heavy midnight rain",
+    "atmosphereTags": [
+      "noir",
+      "rain",
+      "detective"
+    ]
+  },
+  "victim": {
+    "id": "vic_primary",
+    "name": "Edmund Blackwood",
+    "age": 64,
+    "occupation": "Chief Collector & Patron",
+    "background": "Prominent figure whose scheduled audit threatened hidden interests inside Accounting Annex.",
+    "causeOfDeath": "Aerosolized toxin concealed inside a restoration atomizer",
+    "timeOfDeathWindow": {
+      "earliest": "22:15",
+      "latest": "22:25"
+    },
+    "lastSeenLocationId": "loc_corporate_1",
+    "lastSeenAt": "22:00"
+  },
+  "culpritId": "char_victor_sterling",
+  "motive": {
+    "id": "mot_inheritance",
+    "category": "inheritance",
+    "summary": "Preventing execution of a revised trust excluding the suspect",
+    "detailedReasoning": "Edmund Blackwood drafted a signed codicil revoking Victor Sterling's controlling share; destroying it required silencing Edmund Blackwood before morning filing.",
+    "targetCharacterId": "vic_primary",
+    "supportingFactIds": [
+      "fact_culprit_motive",
+      "fact_audit_pressure"
+    ],
+    "relatedEvidenceIds": [
+      "ev_motive_ledger"
+    ]
+  },
+  "opportunity": {
+    "id": "opp_primary",
+    "eventId": "evt_incident_act",
+    "locationId": "loc_corporate_1",
+    "windowStart": "22:15",
+    "windowEnd": "22:25",
+    "mechanism": "Confronted Edmund Blackwood in Ledger Office, then staged the 22:45 marker.",
+    "accessMethod": "Retreated via Rain-Slick Courtyard using the brass annex latch key.",
+    "alibiWeakness": "Victor Sterling claims to have witnessed a 22:45 chime/signal that stopped at 22:18.",
+    "corroboratingEvidenceIds": [
+      "ev_forensic_anchor",
+      "ev_scene_trace"
+    ]
+  },
+  "characters": [
+    {
+      "id": "char_julian_mercer",
+      "name": "Julian Mercer",
+      "age": 37,
+      "occupation": "Senior Horologist",
+      "background": "Managed estate restoration contracts for eight years before an audit was ordered.",
+      "personality": "Meticulous, guarded, proud of technical precision.",
+      "speakingStyle": "Measured cadence anchored in exact minutes and mechanical details.",
+      "emotionalState": {
+        "primary": "guarded",
+        "intensity": 53,
+        "composure": 69
+      },
+      "initialTrust": 41,
+      "stress": 48,
+      "cooperation": 52,
+      "publicTestimony": "I remained in Suite 407 Vestibule reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_0"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_0"
+      ],
+      "outfitPalette": {
+        "primary": "#171D29",
+        "secondary": "#252C36",
+        "accent": "#B89B65"
+      },
+      "voicePitch": 0.92,
+      "isSuspect": true
+    },
+    {
+      "id": "char_victor_sterling",
+      "name": "Victor Sterling",
+      "age": 56,
+      "occupation": "Estate Counsel",
+      "background": "Drafted revised wills and trusteeships in the weeks prior to the incident.",
+      "personality": "Formal, composed, quick to invoke privilege.",
+      "speakingStyle": "Deliberate legalistic phrasing.",
+      "emotionalState": {
+        "primary": "calm",
+        "intensity": 46,
+        "composure": 76
+      },
+      "initialTrust": 48,
+      "stress": 40,
+      "cooperation": 63,
+      "publicTestimony": "I stayed inside Rain-Slick Courtyard from 22:00 to 23:00 and heard the chime echo cleanly at 22:45.",
+      "knownFactIds": [
+        "fact_culprit_motive",
+        "fact_culprit_presence",
+        "fact_audit_pressure"
+      ],
+      "hiddenSecretIds": [
+        "sec_culprit_presence"
+      ],
+      "outfitPalette": {
+        "primary": "#1D1A18",
+        "secondary": "#100F0E",
+        "accent": "#B89B65"
+      },
+      "voicePitch": 0.81,
+      "isSuspect": true
+    },
+    {
+      "id": "char_arthur_lowe",
+      "name": "Arthur Lowe",
+      "age": 45,
+      "occupation": "Sound Engineer",
+      "background": "Maintained private dictaphone relays and acoustic surveillance buffers.",
+      "personality": "Restless, detail-obsessed, averse to eye contact.",
+      "speakingStyle": "Fragmented thoughts interspersed with technical timecodes.",
+      "emotionalState": {
+        "primary": "nervous",
+        "intensity": 33,
+        "composure": 70
+      },
+      "initialTrust": 58,
+      "stress": 27,
+      "cooperation": 70,
+      "publicTestimony": "I passed the corridor outside Ledger Office around 22:18 and heard a sharp snap followed by silence—there was no 22:45 signal.",
+      "knownFactIds": [
+        "fact_witness_corridor_time"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_2"
+      ],
+      "outfitPalette": {
+        "primary": "#1A2024",
+        "secondary": "#0E1215",
+        "accent": "#527D87"
+      },
+      "voicePitch": 0.96,
+      "isSuspect": true
+    },
+    {
+      "id": "char_nadia_korsak",
+      "name": "Nadia Korsak",
+      "age": 33,
+      "occupation": "Restoration Chemist",
+      "background": "Supplied specialized pigments and trace solvents to the estate.",
+      "personality": "Analytical, sharp-tongued, skeptical of authority.",
+      "speakingStyle": "Crisp clinical terminology with dry understatement.",
+      "emotionalState": {
+        "primary": "calculating",
+        "intensity": 42,
+        "composure": 57
+      },
+      "initialTrust": 37,
+      "stress": 48,
+      "cooperation": 45,
+      "publicTestimony": "I remained in Suite 407 Vestibule reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_3"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_3"
+      ],
+      "outfitPalette": {
+        "primary": "#142228",
+        "secondary": "#0C1216",
+        "accent": "#527D87"
+      },
+      "voicePitch": 1.12,
+      "isSuspect": true
+    },
+    {
+      "id": "char_marcus_bell",
+      "name": "Marcus Bell",
+      "age": 49,
+      "occupation": "Private Financier",
+      "background": "Extended quiet high-interest credit lines to prominent Vesper patrons.",
+      "personality": "Blunt, impatient, protective of private ledger arrangements.",
+      "speakingStyle": "Clipped, transactional sentences.",
+      "emotionalState": {
+        "primary": "defensive",
+        "intensity": 31,
+        "composure": 62
+      },
+      "initialTrust": 42,
+      "stress": 34,
+      "cooperation": 53,
+      "publicTestimony": "I remained in Suite 407 Vestibule reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_4"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_4"
+      ],
+      "outfitPalette": {
+        "primary": "#1E2128",
+        "secondary": "#111317",
+        "accent": "#8F303B"
+      },
+      "voicePitch": 0.85,
+      "isSuspect": true
+    }
+  ],
+  "canonicalTimeline": [
+    {
+      "id": "evt_early_arrival",
+      "timestamp": "21:40",
+      "orderIndex": 0,
+      "title": "Julian Mercer Arrives Early",
+      "description": "Julian Mercer steps into Suite 407 Vestibule briefly to settle an unrelated private matter before departing.",
+      "locationId": "loc_hotel_2",
+      "participantIds": [
+        "char_julian_mercer",
+        "vic_primary"
+      ],
+      "isKeyEvent": false,
+      "visibility": "discoverable"
+    },
+    {
+      "id": "evt_early_exit",
+      "timestamp": "22:02",
+      "orderIndex": 1,
+      "title": "Witnesses Depart Main Wing",
+      "description": "Julian Mercer and Arthur Lowe clear the main corridor before the critical window.",
+      "locationId": "loc_hotel_2",
+      "participantIds": [
+        "char_julian_mercer",
+        "char_arthur_lowe"
+      ],
+      "isKeyEvent": false,
+      "visibility": "public"
+    },
+    {
+      "id": "evt_incident_act",
+      "timestamp": "22:18",
+      "orderIndex": 2,
+      "title": "Fatal Confrontation",
+      "description": "Victor Sterling confronts Edmund Blackwood inside Ledger Office and strikes decisively, damaging the scene mechanism.",
+      "locationId": "loc_corporate_1",
+      "participantIds": [
+        "char_victor_sterling",
+        "vic_primary"
+      ],
+      "isKeyEvent": true,
+      "visibility": "hidden"
+    },
+    {
+      "id": "evt_alibi_staging",
+      "timestamp": "22:24",
+      "orderIndex": 3,
+      "title": "Staged 22:45 Alibi Manipulation",
+      "description": "Victor Sterling stages the time marker to 22:45 and slips into Rain-Slick Courtyard, leaving behind trace residue.",
+      "locationId": "loc_alley_3",
+      "participantIds": [
+        "char_victor_sterling"
+      ],
+      "isKeyEvent": true,
+      "visibility": "hidden"
+    },
+    {
+      "id": "evt_scene_discovery",
+      "timestamp": "23:05",
+      "orderIndex": 4,
+      "title": "Incident Discovered",
+      "description": "Arthur Lowe raises the alarm inside Ledger Office and Bureau lockdown begins.",
+      "locationId": "loc_corporate_1",
+      "participantIds": [
+        "char_arthur_lowe",
+        "vic_primary"
+      ],
+      "isKeyEvent": false,
+      "visibility": "public"
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_corporate_1",
+      "name": "Ledger Office",
+      "description": "Vaulted records office lined with brass filing cabinets and cold fluorescent strips.",
+      "zone": "Accounting Annex",
+      "scenePreset": "corporate",
+      "connectedLocationIds": [
+        "loc_hotel_2",
+        "loc_alley_3",
+        "loc_gallery_4"
+      ],
+      "unlockedByDefault": true,
+      "ambientProfile": "fluorescent_hum",
+      "hotspotCoords": {
+        "x": -3,
+        "y": 1,
+        "z": 2
+      }
+    },
+    {
+      "id": "loc_hotel_2",
+      "name": "Suite 407 Vestibule",
+      "description": "Velvet-carpeted hotel corridor ending at a magnetically sealed suite door.",
+      "zone": "Upper Suite",
+      "scenePreset": "hotel",
+      "connectedLocationIds": [
+        "loc_corporate_1",
+        "loc_alley_3",
+        "loc_gallery_4"
+      ],
+      "unlockedByDefault": true,
+      "ambientProfile": "fluorescent_hum",
+      "hotspotCoords": {
+        "x": 0,
+        "y": 1,
+        "z": -2
+      }
+    },
+    {
+      "id": "loc_alley_3",
+      "name": "Rain-Slick Courtyard",
+      "description": "Cobblestone service alley reflecting sodium streetlamps across standing rainwater.",
+      "zone": "Service Passage",
+      "scenePreset": "alley",
+      "connectedLocationIds": [
+        "loc_corporate_1",
+        "loc_hotel_2",
+        "loc_gallery_4"
+      ],
+      "unlockedByDefault": false,
+      "unlockCondition": {
+        "requiredEvidenceIds": [
+          "ev_access_key"
+        ],
+        "requiredFactIds": []
+      },
+      "ambientProfile": "rain_window",
+      "hotspotCoords": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      }
+    },
+    {
+      "id": "loc_gallery_4",
+      "name": "Silent Gallery Wing",
+      "description": "Shadowed exhibition corridor where spotlights catch empty pedestals and security sensors.",
+      "zone": "Exhibition Hall",
+      "scenePreset": "gallery",
+      "connectedLocationIds": [
+        "loc_corporate_1",
+        "loc_hotel_2",
+        "loc_alley_3"
+      ],
+      "unlockedByDefault": true,
+      "ambientProfile": "exploration_drone",
+      "hotspotCoords": {
+        "x": 6,
+        "y": 1,
+        "z": -2
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel_char_julian_mercer_victim",
+      "fromCharacterId": "char_julian_mercer",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Julian Mercer maintained formal dealings with Edmund Blackwood.",
+      "tensionLevel": 61,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_victor_sterling_victim",
+      "fromCharacterId": "char_victor_sterling",
+      "toCharacterId": "vic_primary",
+      "type": "conflicted_insider",
+      "description": "Victor Sterling faced acute scrutiny from Edmund Blackwood over recent discrepancies.",
+      "tensionLevel": 86,
+      "isPublic": false
+    },
+    {
+      "id": "rel_char_arthur_lowe_victim",
+      "fromCharacterId": "char_arthur_lowe",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Arthur Lowe maintained formal dealings with Edmund Blackwood.",
+      "tensionLevel": 35,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_nadia_korsak_victim",
+      "fromCharacterId": "char_nadia_korsak",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Nadia Korsak maintained formal dealings with Edmund Blackwood.",
+      "tensionLevel": 45,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_marcus_bell_victim",
+      "fromCharacterId": "char_marcus_bell",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Marcus Bell maintained formal dealings with Edmund Blackwood.",
+      "tensionLevel": 57,
+      "isPublic": true
+    }
+  ],
+  "characterKnowledge": [
+    {
+      "characterId": "char_julian_mercer",
+      "knownFactIds": [
+        "fact_innocent_alibi_0"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_0",
+          "statement": "Alright—I was here at 21:40 for a personal errand, but I walked out the gate before 22:05.",
+          "conditionType": "evidence_presented",
+          "requiredEvidenceIds": [
+            "ev_red_herring_1"
+          ]
+        }
+      ]
+    },
+    {
+      "characterId": "char_victor_sterling",
+      "knownFactIds": [
+        "fact_audit_pressure",
+        "fact_culprit_motive",
+        "fact_culprit_presence"
+      ],
+      "witnessedEventIds": [
+        "evt_incident_act",
+        "evt_alibi_staging"
+      ],
+      "suspectedCharacterIds": [
+        "char_julian_mercer"
+      ],
+      "disclosureRules": [
+        {
+          "factId": "fact_audit_pressure",
+          "statement": "Yes, Edmund Blackwood pressed me over pending records earlier, though that hardly proves foul play.",
+          "conditionType": "stress_threshold",
+          "minStress": 60,
+          "hintText": "Press Victor Sterling on pending audits."
+        },
+        {
+          "factId": "fact_culprit_motive",
+          "statement": "Wait—those marks on Draft Trust Codicil were irregular authorizations I meant to settle tomorrow!",
+          "conditionType": "evidence_presented",
+          "requiredEvidenceIds": [
+            "ev_motive_ledger"
+          ],
+          "hintText": "Present Draft Trust Codicil to Victor Sterling."
+        }
+      ]
+    },
+    {
+      "characterId": "char_arthur_lowe",
+      "knownFactIds": [
+        "fact_witness_corridor_time"
+      ],
+      "witnessedEventIds": [
+        "evt_scene_discovery"
+      ],
+      "suspectedCharacterIds": [
+        "char_victor_sterling"
+      ],
+      "disclosureRules": [
+        {
+          "factId": "fact_witness_corridor_time",
+          "statement": "I heard the sharp snap inside Ledger Office at 22:18 sharp—no chime ever sounded at 22:45.",
+          "conditionType": "always",
+          "contradictsTestimonyId": "test_char_victor_sterling"
+        }
+      ]
+    },
+    {
+      "characterId": "char_nadia_korsak",
+      "knownFactIds": [
+        "fact_innocent_alibi_3"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_3",
+          "statement": "I departed the wing before 22:05 and can verify my route on the entry register.",
+          "conditionType": "trust_threshold",
+          "minTrust": 57
+        }
+      ]
+    },
+    {
+      "characterId": "char_marcus_bell",
+      "knownFactIds": [
+        "fact_innocent_alibi_4"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_4",
+          "statement": "I departed the wing before 22:05 and can verify my route on the entry register.",
+          "conditionType": "trust_threshold",
+          "minTrust": 62
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_forensic_anchor",
+      "name": "Shattered Decanter Seal",
+      "category": "biological",
+      "description": "Recovered in Ledger Office; indicates activity at 22:45 yet mechanical fracture marks 22:18.",
+      "locationId": "loc_corporate_1",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_primary_anchor"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_anchor_time",
+          "label": "Fractured Time Marker",
+          "detailText": "Shows manual tampering occurred after 22:18.",
+          "revealsFactIds": [
+            "fact_contradicts_culprit_alibi"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "chemical_trace",
+      "forensicFindings": "Reagent peaks date toxin dispersion to 22:18, disproving the suspect's 22:45 witness claim.",
+      "relatedEventIds": [
+        "evt_incident_act",
+        "evt_alibi_staging"
+      ],
+      "relatedCharacterIds": [
+        "char_victor_sterling",
+        "char_arthur_lowe"
+      ],
+      "provenance": "Collected near the focal fixture in Ledger Office.",
+      "relatedDeductionIds": [
+        "ded_alibi_shatter"
+      ],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_access_key",
+      "name": "Master Annex Latch Key",
+      "category": "physical",
+      "description": "Heavy brass latch key stamped for Rain-Slick Courtyard.",
+      "locationId": "loc_corporate_1",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_annex_key"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_key_stamp",
+          "label": "Keyway Engraving",
+          "detailText": "Opens Rain-Slick Courtyard after curfew hours.",
+          "revealsFactIds": []
+        }
+      ],
+      "forensicPuzzleType": "none",
+      "forensicFindings": "Standard master key fitted to Rain-Slick Courtyard.",
+      "relatedEventIds": [
+        "evt_alibi_staging"
+      ],
+      "relatedCharacterIds": [
+        "char_victor_sterling"
+      ],
+      "provenance": "Found on the side console inside Ledger Office.",
+      "relatedDeductionIds": [],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_motive_ledger",
+      "name": "Draft Trust Codicil",
+      "category": "document",
+      "description": "Locked-drawer document from Suite 407 Vestibule revealing severe financial and reputational pressure.",
+      "locationId": "loc_hotel_2",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_motive_record"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_motive_cipher",
+          "label": "Authorizing Initials",
+          "detailText": "Links irregular discrepancies directly to Victor Sterling.",
+          "revealsFactIds": [
+            "fact_culprit_motive"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "cipher",
+      "forensicFindings": "Decoded marginalia confirms Victor Sterling stood to lose total estate control at 09:00 tomorrow.",
+      "relatedEventIds": [
+        "evt_incident_act"
+      ],
+      "relatedCharacterIds": [
+        "char_victor_sterling"
+      ],
+      "provenance": "Secured inside Suite 407 Vestibule.",
+      "relatedDeductionIds": [
+        "ded_motive_link"
+      ],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_scene_trace",
+      "name": "Smudged Gallery Pass",
+      "category": "personal",
+      "description": "Dropped inside Rain-Slick Courtyard bearing fresh forensic trace matching Ledger Office.",
+      "locationId": "loc_alley_3",
+      "discoveryCondition": {
+        "type": "unlock",
+        "requiredEvidenceIds": [
+          "ev_access_key"
+        ],
+        "hotspotId": "hs_annex_trace"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_trace_match",
+          "label": "Cross-Room Trace",
+          "detailText": "Places Victor Sterling in Ledger Office at 22:18 and Rain-Slick Courtyard immediately afterward.",
+          "revealsFactIds": [
+            "fact_culprit_presence"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "fingerprint",
+      "forensicFindings": "Latent print lifting confirms unauthorized entry through the locked service hatch.",
+      "relatedEventIds": [
+        "evt_incident_act",
+        "evt_alibi_staging"
+      ],
+      "relatedCharacterIds": [
+        "char_victor_sterling"
+      ],
+      "provenance": "Recovered beneath the counter inside Rain-Slick Courtyard.",
+      "relatedDeductionIds": [
+        "ded_motive_link"
+      ],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_corridor_log",
+      "name": "Corridor Entry Register",
+      "category": "digital",
+      "description": "Automated time-log verifying innocent departures prior to 22:05 in Silent Gallery Wing.",
+      "locationId": "loc_gallery_4",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_corridor_log"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_exit_entries",
+          "label": "Stamped Departures",
+          "detailText": "Confirms innocent suspects cleared the wing before 22:05.",
+          "revealsFactIds": [
+            "fact_innocents_cleared"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "document_compare",
+      "forensicFindings": "Entry log timestamps corroborate innocent suspects leaving prior to the 22:18 attack.",
+      "relatedEventIds": [
+        "evt_early_exit"
+      ],
+      "relatedCharacterIds": [
+        "char_julian_mercer",
+        "char_arthur_lowe"
+      ],
+      "provenance": "Desk terminal inside Silent Gallery Wing.",
+      "relatedDeductionIds": [
+        "ded_motive_link"
+      ],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_red_herring_1",
+      "name": "Muddy Threshold Print",
+      "category": "physical",
+      "description": "Suspicious trace left near Suite 407 Vestibule earlier in the evening.",
+      "locationId": "loc_hotel_2",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_red_1"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_red_1",
+          "label": "Timestamp Residue",
+          "detailText": "Dates the mark to 21:40 — well before the 22:18 crime.",
+          "revealsFactIds": [
+            "fact_innocent_alibi_0"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "none",
+      "forensicFindings": "Dated to 21:40, explaining Julian Mercer's earlier unrelated visit.",
+      "relatedEventIds": [
+        "evt_early_arrival"
+      ],
+      "relatedCharacterIds": [
+        "char_julian_mercer"
+      ],
+      "provenance": "Threshold of Suite 407 Vestibule.",
+      "relatedDeductionIds": [],
+      "isMisleading": true,
+      "misleadingExplanation": "Julian Mercer left this trace at 21:40 while handling a private debt and exited prior to 22:05."
+    }
+  ],
+  "testimonies": [
+    {
+      "id": "test_char_julian_mercer",
+      "characterId": "char_julian_mercer",
+      "statement": "I remained in Suite 407 Vestibule reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_hotel_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_victor_sterling",
+      "characterId": "char_victor_sterling",
+      "statement": "I stayed inside Rain-Slick Courtyard from 22:00 to 23:00 and heard the chime echo cleanly at 22:45.",
+      "claimedTimelineEventIds": [
+        "evt_alibi_staging"
+      ],
+      "claimedLocationId": "loc_alley_3",
+      "claimedTimeWindow": {
+        "start": "22:00",
+        "end": "23:00"
+      },
+      "isTruthful": false,
+      "contradictionIds": [
+        "ded_alibi_shatter"
+      ],
+      "contradictedByEvidenceIds": [
+        "ev_forensic_anchor",
+        "ev_scene_trace"
+      ],
+      "topicTags": [
+        "alibi",
+        "22:45"
+      ]
+    },
+    {
+      "id": "test_char_arthur_lowe",
+      "characterId": "char_arthur_lowe",
+      "statement": "I passed the corridor outside Ledger Office around 22:18 and heard a sharp snap followed by silence—there was no 22:45 signal.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_hotel_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_nadia_korsak",
+      "characterId": "char_nadia_korsak",
+      "statement": "I remained in Suite 407 Vestibule reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_hotel_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_marcus_bell",
+      "characterId": "char_marcus_bell",
+      "statement": "I remained in Suite 407 Vestibule reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_hotel_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    }
+  ],
+  "innocentSecrets": [
+    {
+      "id": "sec_innocent_1",
+      "characterId": "char_julian_mercer",
+      "summary": "Julian Mercer visited briefly at 21:40 regarding an embarrassing private matter.",
+      "reasonForHiding": "Feared reputational exposure unrelated to the crime.",
+      "relatedEvidenceIds": [
+        "ev_red_herring_1"
+      ],
+      "relatedFactIds": [
+        "fact_innocent_alibi_0"
+      ],
+      "isRedHerring": true
+    }
+  ],
+  "decisiveDeductions": [
+    {
+      "id": "ded_alibi_shatter",
+      "title": "Shattered 22:45 Alibi",
+      "conclusion": "Shattered Decanter Seal and Arthur Lowe's witness testimony prove the incident happened at 22:18, invalidating Victor Sterling's 22:45 alibi.",
+      "requiredEvidenceIds": [
+        "ev_forensic_anchor"
+      ],
+      "requiredTestimonyIds": [
+        "test_char_victor_sterling",
+        "test_char_arthur_lowe"
+      ],
+      "requiredFactIds": [
+        "fact_contradicts_culprit_alibi",
+        "fact_witness_corridor_time"
+      ],
+      "disprovesCharacterIds": [],
+      "implicatesCharacterId": "char_victor_sterling",
+      "points": 50
+    },
+    {
+      "id": "ded_motive_link",
+      "title": "Contested Estate Codicil & Scene Trace",
+      "conclusion": "Draft Trust Codicil and Smudged Gallery Pass tie Victor Sterling directly to motive and scene presence while clearing innocent suspects.",
+      "requiredEvidenceIds": [
+        "ev_motive_ledger",
+        "ev_scene_trace"
+      ],
+      "requiredTestimonyIds": [],
+      "requiredFactIds": [
+        "fact_culprit_motive",
+        "fact_culprit_presence"
+      ],
+      "disprovesCharacterIds": [
+        "char_julian_mercer",
+        "char_arthur_lowe",
+        "char_nadia_korsak",
+        "char_marcus_bell"
+      ],
+      "implicatesCharacterId": "char_victor_sterling",
+      "points": 50
+    }
+  ],
+  "proofConditions": {
+    "requiredCulpritId": "char_victor_sterling",
+    "requiredMotiveId": "mot_inheritance",
+    "requiredOpportunityEventId": "evt_incident_act",
+    "minimumSupportingEvidenceCount": 2,
+    "requiredEvidenceIds": [
+      "ev_forensic_anchor",
+      "ev_motive_ledger",
+      "ev_scene_trace"
+    ],
+    "requiredContradictoryTestimonyIds": [
+      "test_char_victor_sterling"
+    ],
+    "requiredKeyEventIds": [
+      "evt_incident_act",
+      "evt_alibi_staging"
+    ],
+    "minimumDeductionScore": 70
+  },
+  "knowledgeGraph": {
+    "nodes": [
+      {
+        "id": "n_char_julian_mercer",
+        "type": "Character",
+        "label": "Julian Mercer",
+        "refId": "char_julian_mercer"
+      },
+      {
+        "id": "n_char_victor_sterling",
+        "type": "Character",
+        "label": "Victor Sterling",
+        "refId": "char_victor_sterling"
+      },
+      {
+        "id": "n_char_arthur_lowe",
+        "type": "Character",
+        "label": "Arthur Lowe",
+        "refId": "char_arthur_lowe"
+      },
+      {
+        "id": "n_char_nadia_korsak",
+        "type": "Character",
+        "label": "Nadia Korsak",
+        "refId": "char_nadia_korsak"
+      },
+      {
+        "id": "n_char_marcus_bell",
+        "type": "Character",
+        "label": "Marcus Bell",
+        "refId": "char_marcus_bell"
+      },
+      {
+        "id": "n_loc_corporate_1",
+        "type": "Location",
+        "label": "Ledger Office",
+        "refId": "loc_corporate_1"
+      },
+      {
+        "id": "n_loc_hotel_2",
+        "type": "Location",
+        "label": "Suite 407 Vestibule",
+        "refId": "loc_hotel_2"
+      },
+      {
+        "id": "n_loc_alley_3",
+        "type": "Location",
+        "label": "Rain-Slick Courtyard",
+        "refId": "loc_alley_3"
+      },
+      {
+        "id": "n_loc_gallery_4",
+        "type": "Location",
+        "label": "Silent Gallery Wing",
+        "refId": "loc_gallery_4"
+      },
+      {
+        "id": "n_ev_forensic_anchor",
+        "type": "Evidence",
+        "label": "Shattered Decanter Seal",
+        "refId": "ev_forensic_anchor"
+      },
+      {
+        "id": "n_ev_access_key",
+        "type": "Evidence",
+        "label": "Master Annex Latch Key",
+        "refId": "ev_access_key"
+      },
+      {
+        "id": "n_ev_motive_ledger",
+        "type": "Evidence",
+        "label": "Draft Trust Codicil",
+        "refId": "ev_motive_ledger"
+      },
+      {
+        "id": "n_ev_scene_trace",
+        "type": "Evidence",
+        "label": "Smudged Gallery Pass",
+        "refId": "ev_scene_trace"
+      },
+      {
+        "id": "n_ev_corridor_log",
+        "type": "Evidence",
+        "label": "Corridor Entry Register",
+        "refId": "ev_corridor_log"
+      },
+      {
+        "id": "n_ev_red_herring_1",
+        "type": "Evidence",
+        "label": "Muddy Threshold Print",
+        "refId": "ev_red_herring_1"
+      },
+      {
+        "id": "n_mot_inheritance",
+        "type": "Motive",
+        "label": "Contested Estate Codicil",
+        "refId": "mot_inheritance"
+      },
+      {
+        "id": "n_evt_incident_act",
+        "type": "Event",
+        "label": "Fatal Confrontation (22:18)",
+        "refId": "evt_incident_act"
+      },
+      {
+        "id": "n_test_char_victor_sterling",
+        "type": "Testimony",
+        "label": "Victor Sterling's 22:45 Alibi",
+        "refId": "test_char_victor_sterling"
+      },
+      {
+        "id": "n_ded_alibi_shatter",
+        "type": "Deduction",
+        "label": "Shattered 22:45 Alibi",
+        "refId": "ded_alibi_shatter"
+      },
+      {
+        "id": "n_ded_motive_link",
+        "type": "Deduction",
+        "label": "Contested Estate Codicil & Scene Trace",
+        "refId": "ded_motive_link"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_culprit_present",
+        "source": "n_char_victor_sterling",
+        "target": "n_evt_incident_act",
+        "type": "WAS_PRESENT_AT",
+        "weight": 1,
+        "isHidden": true
+      },
+      {
+        "id": "e_anchor_contradicts",
+        "source": "n_ev_forensic_anchor",
+        "target": "n_test_char_victor_sterling",
+        "type": "CONTRADICTS",
+        "weight": 1
+      },
+      {
+        "id": "e_motive_supports",
+        "source": "n_ev_motive_ledger",
+        "target": "n_mot_inheritance",
+        "type": "SUPPORTS",
+        "weight": 0.95
+      },
+      {
+        "id": "e_trace_belongs",
+        "source": "n_ev_scene_trace",
+        "target": "n_char_victor_sterling",
+        "type": "BELONGS_TO",
+        "weight": 1
+      },
+      {
+        "id": "e_trace_confirms",
+        "source": "n_ev_scene_trace",
+        "target": "n_evt_incident_act",
+        "type": "CONFIRMS",
+        "weight": 0.92
+      },
+      {
+        "id": "e_witness_knows",
+        "source": "n_char_arthur_lowe",
+        "target": "n_ev_forensic_anchor",
+        "type": "KNOWS",
+        "weight": 0.85
+      },
+      {
+        "id": "e_ded_rel",
+        "source": "n_ded_alibi_shatter",
+        "target": "n_loc_corporate_1",
+        "type": "RELATED_TO",
+        "weight": 0.9
+      },
+      {
+        "id": "e_red_rules_out",
+        "source": "n_ev_red_herring_1",
+        "target": "n_evt_incident_act",
+        "type": "RULES_OUT",
+        "weight": 0.75
+      }
+    ]
+  }
+}

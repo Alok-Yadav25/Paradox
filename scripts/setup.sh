@@ -31,7 +31,7 @@ fi
 
 echo "[PARADOX] Installing frontend dependencies..."
 cd "$ROOT_DIR/frontend"
-npm install
+npm ci --cache "$ROOT_DIR/frontend/.cache/npm"
 
 if [ "$FRONTEND_ONLY" = false ] && [ -d "$ROOT_DIR/backend" ]; then
   PYTHON_BIN=""

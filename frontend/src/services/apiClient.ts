@@ -25,6 +25,34 @@ const CapabilitiesSchema = z.object({
   remaining_session_quota: z.number().optional(),
 });
 
+export const ConnectionCheckSchema = z.object({
+  status: z.enum([
+    'ready',
+    'missing_key',
+    'invalid_key',
+    'model_unavailable',
+    'rate_limited',
+    'unavailable',
+    'offline_only',
+  ]),
+  model: z.string(),
+  message: z.string(),
+});
+export type ConnectionCheck = z.infer<typeof ConnectionCheckSchema>;
+
+function getBrowserSessionId(): string {
+  const key = 'paradox-api-session';
+  try {
+    const existing = sessionStorage.getItem(key);
+    if (existing) return existing;
+    const id = crypto.randomUUID();
+    sessionStorage.setItem(key, id);
+    return id;
+  } catch {
+    return crypto.randomUUID();
+  }
+}
+
 const SAFE_CASE_ID_REGEX = /^[a-z0-9][a-z0-9_-]{2,63}$/;
 
 export interface ApiClientConfig {
@@ -97,6 +125,7 @@ export function buildOfflineDialogueResponse(request: DialogueRequest): Dialogue
 export class ParadoxApiClient {
   private readonly baseUrl: string;
   private readonly offlineOnly: boolean;
+  private readonly sessionId = getBrowserSessionId();
   private readonly timeoutMs: number;
 
   constructor(config: ApiClientConfig = {}) {
@@ -160,7 +189,11 @@ export class ParadoxApiClient {
       return { aiAvailable: false, activeModel: null, offlineFallbackActive: true };
     }
     try {
-      const response = await this.fetchWithTimeout('/api/v1/capabilities', { method: 'GET' }, 3500);
+      const response = await this.fetchWithTimeout(
+        `/api/v1/capabilities?session_id=${encodeURIComponent(this.sessionId)}`,
+        { method: 'GET' },
+        3500,
+      );
       if (!response.ok) {
         return { aiAvailable: false, activeModel: null, offlineFallbackActive: true };
       }
@@ -181,6 +214,34 @@ export class ParadoxApiClient {
     }
   }
 
+  async checkAiConnection(): Promise<ConnectionCheck> {
+    if (this.offlineOnly)
+      return {
+        status: 'offline_only',
+        model: '',
+        message:
+          'This build is in offline-only mode. Start the normal local server to check optional dialogue.',
+      };
+    try {
+      const response = await this.fetchWithTimeout('/api/v1/ai/check', { method: 'POST' }, 10_000);
+      if (response.status === 429)
+        return {
+          status: 'rate_limited',
+          model: '',
+          message: 'Too many checks. Wait a minute and try again.',
+        };
+      if (!response.ok) throw new Error('Unavailable');
+      return ConnectionCheckSchema.parse(await response.json());
+    } catch {
+      return {
+        status: 'unavailable',
+        model: '',
+        message:
+          'Cannot reach the local dialogue server. Start the frontend and backend together; offline play still works.',
+      };
+    }
+  }
+
   async requestDialogue(request: DialogueRequest): Promise<DialogueResponse> {
     if (this.offlineOnly) {
       return buildOfflineDialogueResponse(request);
@@ -190,9 +251,9 @@ export class ParadoxApiClient {
         '/api/v1/dialogue/respond',
         {
           method: 'POST',
-          body: JSON.stringify(request),
+          body: JSON.stringify({ ...request, sessionId: request.sessionId ?? this.sessionId }),
         },
-        9000,
+        15_000,
       );
       if (!response.ok) {
         return buildOfflineDialogueResponse(request);
@@ -234,7 +295,7 @@ export class ParadoxApiClient {
     try {
       const response = await this.fetchWithTimeout('/api/v1/narrative/enhance', {
         method: 'POST',
-        body: JSON.stringify({ text, tone }),
+        body: JSON.stringify({ text, tone, sessionId: this.sessionId }),
       });
       if (!response.ok) {
         return { text, enhanced: false };

@@ -519,6 +519,25 @@ export interface EvaluationResult {
   };
 }
 
+export interface TimelineProgress {
+  caseId: string | null;
+  orderIds: string[];
+  customClaims: Array<{
+    id: string;
+    sourceType: 'event' | 'claim';
+    refId: string;
+    timestamp: string;
+    title: string;
+    description: string;
+    locationId: string;
+    participantIds: string[];
+    canonicalOrderIndex?: number;
+    statusTag: 'Confirmed' | 'Claimed' | 'Estimated' | 'Disputed' | 'Unknown';
+  }>;
+  tagOverrides: Record<string, 'Confirmed' | 'Claimed' | 'Estimated' | 'Disputed' | 'Unknown'>;
+  compareIds: string[];
+}
+
 export interface SaveGameFile {
   schemaVersion: string;
   saveId: string;
@@ -545,6 +564,12 @@ export interface SaveGameFile {
   notes: PlayerNote[];
   dialogueHistory: DialogueEntry[];
   accusationDraft?: Partial<AccusationSubmission> | null;
+  caseDefinition?: GroundTruth;
+  lastEvaluation?: EvaluationResult | null;
+  timelineProgress?: TimelineProgress;
+  timeLimitSeconds?: number | null;
+  hintsUsed?: number;
+  unlockedHintTier?: number;
   checksum?: string;
 }
 

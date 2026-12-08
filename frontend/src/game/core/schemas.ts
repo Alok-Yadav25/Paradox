@@ -407,6 +407,64 @@ const CharacterSaveStateSchema = z.object({
   lastTopic: z.string().optional(),
 });
 
+export const AccusationSubmissionSchema = z.object({
+  caseId: z.string().optional(),
+  culpritId: z.string().min(1),
+  motiveId: z.string().min(1),
+  opportunityEventId: z.string().min(1),
+  supportingEvidenceIds: z.array(z.string()).min(1),
+  contradictoryTestimonyIds: z.array(z.string()),
+  keyEventIds: z.array(z.string()),
+  explanation: z.string().min(10).max(2500),
+});
+
+export const EvaluationResultSchema = z.object({
+  isCorrect: z.boolean(),
+  verdict: z.enum(['solved', 'partial', 'wrong_culprit', 'insufficient_proof']),
+  score: z.number().min(0).max(100),
+  grade: z.enum(['S', 'A', 'B', 'C', 'D', 'F']),
+  culpritMatched: z.boolean(),
+  motiveMatched: z.boolean(),
+  opportunityMatched: z.boolean(),
+  matchedEvidenceIds: z.array(z.string()),
+  missingEvidenceIds: z.array(z.string()),
+  misleadingEvidenceUsedIds: z.array(z.string()),
+  matchedContradictionIds: z.array(z.string()),
+  matchedTimelineEventIds: z.array(z.string()),
+  xpAwarded: z.number().int().min(0),
+  feedbackSummary: z.string().min(1),
+  canonicalReveal: z.object({
+    culpritId: z.string().min(1),
+    motiveSummary: z.string().min(1),
+    opportunitySummary: z.string().min(1),
+    keyRevealText: z.string().min(1),
+  }),
+});
+
+export const TimelineProgressSchema = z.object({
+  caseId: z.string().nullable(),
+  orderIds: z.array(z.string()),
+  customClaims: z.array(
+    z.object({
+      id: z.string(),
+      sourceType: z.enum(['event', 'claim']),
+      refId: z.string(),
+      timestamp: z.string(),
+      title: z.string(),
+      description: z.string(),
+      locationId: z.string(),
+      participantIds: z.array(z.string()),
+      canonicalOrderIndex: z.number().optional(),
+      statusTag: z.enum(['Confirmed', 'Claimed', 'Estimated', 'Disputed', 'Unknown']),
+    }),
+  ),
+  tagOverrides: z.record(
+    z.string(),
+    z.enum(['Confirmed', 'Claimed', 'Estimated', 'Disputed', 'Unknown']),
+  ),
+  compareIds: z.array(z.string()),
+});
+
 export const SaveGameSchema = z.object({
   schemaVersion: z.string().regex(/^\d+\.\d+\.\d+$/),
   saveId: z.string().min(1),
@@ -474,7 +532,21 @@ export const SaveGameSchema = z.object({
       disclosedFactIds: z.array(z.string()).optional(),
     }),
   ),
-  accusationDraft: z.record(z.string(), z.unknown()).nullable().optional(),
+  accusationDraft: AccusationSubmissionSchema.partial()
+    .extend({
+      culpritId: z.string().optional(),
+      motiveId: z.string().optional(),
+      opportunityEventId: z.string().optional(),
+      explanation: z.string().max(2500).optional(),
+    })
+    .nullable()
+    .optional(),
+  caseDefinition: CaseSchema.optional(),
+  lastEvaluation: EvaluationResultSchema.nullable().optional(),
+  timelineProgress: TimelineProgressSchema.optional(),
+  timeLimitSeconds: z.number().int().min(60).max(86400).nullable().optional(),
+  hintsUsed: z.number().int().min(0).optional(),
+  unlockedHintTier: z.number().int().min(0).max(5).optional(),
   checksum: z.string().optional(),
 });
 
@@ -512,40 +584,6 @@ export const SaveExportBundleSchema = z.object({
     )
     .optional(),
   settings: z.record(z.string(), z.unknown()).optional(),
-});
-
-export const AccusationSubmissionSchema = z.object({
-  caseId: z.string().optional(),
-  culpritId: z.string().min(1),
-  motiveId: z.string().min(1),
-  opportunityEventId: z.string().min(1),
-  supportingEvidenceIds: z.array(z.string()).min(1),
-  contradictoryTestimonyIds: z.array(z.string()),
-  keyEventIds: z.array(z.string()),
-  explanation: z.string().min(10).max(2500),
-});
-
-export const EvaluationResultSchema = z.object({
-  isCorrect: z.boolean(),
-  verdict: z.enum(['solved', 'partial', 'wrong_culprit', 'insufficient_proof']),
-  score: z.number().min(0).max(100),
-  grade: z.enum(['S', 'A', 'B', 'C', 'D', 'F']),
-  culpritMatched: z.boolean(),
-  motiveMatched: z.boolean(),
-  opportunityMatched: z.boolean(),
-  matchedEvidenceIds: z.array(z.string()),
-  missingEvidenceIds: z.array(z.string()),
-  misleadingEvidenceUsedIds: z.array(z.string()),
-  matchedContradictionIds: z.array(z.string()),
-  matchedTimelineEventIds: z.array(z.string()),
-  xpAwarded: z.number().int().min(0),
-  feedbackSummary: z.string().min(1),
-  canonicalReveal: z.object({
-    culpritId: z.string().min(1),
-    motiveSummary: z.string().min(1),
-    opportunitySummary: z.string().min(1),
-    keyRevealText: z.string().min(1),
-  }),
 });
 
 export const CaseValidationResultSchema = z.object({

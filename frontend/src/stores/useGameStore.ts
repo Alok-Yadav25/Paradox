@@ -10,6 +10,7 @@ import type {
   GroundTruth,
   PlayerNote,
   SaveGameFile,
+  TimelineProgress,
 } from '../game/core/types';
 import { SAVE_SCHEMA_VERSION } from '../persistence/db';
 
@@ -31,7 +32,16 @@ export interface GameState {
   dialogueHistory: DialogueEntry[];
   lastEvaluation: EvaluationResult | null;
 
-  startCase: (caseDef: GroundTruth) => void;
+  accusationDraft: Partial<AccusationSubmission> | null;
+  timelineProgress: TimelineProgress;
+  timeLimitSeconds: number | null;
+  hintsUsed: number;
+  unlockedHintTier: number;
+  updateAccusationDraft: (draft: Partial<AccusationSubmission>) => void;
+  updateTimelineProgress: (progress: TimelineProgress) => void;
+  configureTimeLimit: (seconds: number) => void;
+  unlockNextHint: (maxHints: number | null) => void;
+  startCase: (caseDef: GroundTruth, timeLimitSeconds?: number) => void;
   setPhase: (phase: GamePhase) => void;
   tickPlayTime: (deltaSeconds: number) => void;
   moveToLocation: (locationId: string) => boolean;
@@ -126,8 +136,30 @@ export const useGameStore = create<GameState>((set, get) => ({
   notes: [],
   dialogueHistory: [],
   lastEvaluation: null,
+  accusationDraft: null,
+  timelineProgress: {
+    caseId: null,
+    orderIds: [],
+    customClaims: [],
+    tagOverrides: {},
+    compareIds: [],
+  },
+  timeLimitSeconds: null,
+  hintsUsed: 0,
+  unlockedHintTier: 0,
 
-  startCase: (caseDef) => {
+  updateAccusationDraft: (accusationDraft) => set({ accusationDraft }),
+  updateTimelineProgress: (timelineProgress) => set({ timelineProgress }),
+  configureTimeLimit: (seconds) =>
+    set({ timeLimitSeconds: Math.max(60, Math.min(86400, Math.round(seconds))) }),
+  unlockNextHint: (maxHints) =>
+    set((state) => {
+      if (state.unlockedHintTier >= 5 || (maxHints !== null && state.hintsUsed >= maxHints))
+        return state;
+      return { unlockedHintTier: state.unlockedHintTier + 1, hintsUsed: state.hintsUsed + 1 };
+    }),
+
+  startCase: (caseDef, timeLimitSeconds) => {
     const unlockedLocations = caseDef.locations
       .filter((loc) => loc.unlockedByDefault)
       .map((loc) => loc.id);
@@ -150,10 +182,23 @@ export const useGameStore = create<GameState>((set, get) => ({
       notes: [],
       dialogueHistory: [],
       lastEvaluation: null,
+      accusationDraft: null,
+      timelineProgress: {
+        caseId: null,
+        orderIds: [],
+        customClaims: [],
+        tagOverrides: {},
+        compareIds: [],
+      },
+      timeLimitSeconds: timeLimitSeconds ?? null,
+      hintsUsed: 0,
+      unlockedHintTier: 0,
     });
   },
 
-  setPhase: (currentPhase) => set({ currentPhase }),
+  setPhase: (currentPhase) => {
+    if (get().currentPhase !== 'resolved') set({ currentPhase });
+  },
 
   tickPlayTime: (deltaSeconds) => {
     if (deltaSeconds <= 0 || !Number.isFinite(deltaSeconds)) return;
@@ -183,7 +228,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   discoverEvidence: (evidenceId) => {
     set((prev) => {
-      if (!prev.activeCase) return prev;
+      if (!prev.activeCase?.evidence.some((evidence) => evidence.id === evidenceId)) return prev;
       const nextEvidence = appendUnique(prev.discoveredEvidenceIds, evidenceId);
       const nextLocations = mergeUnique(
         prev.unlockedLocationIds,
@@ -197,16 +242,21 @@ export const useGameStore = create<GameState>((set, get) => ({
     get().evaluateDecisiveDeductions();
   },
 
-  inspectEvidence: (evidenceId, revealsFactIds = []) => {
+  inspectEvidence: (evidenceId, revealsFactIds) => {
     set((prev) => {
       if (!prev.activeCase) return prev;
       const evidenceDef = prev.activeCase.evidence.find((e) => e.id === evidenceId);
+      if (!evidenceDef) return prev;
       const detailFacts = evidenceDef
         ? evidenceDef.inspectableDetails.flatMap((d) => d.revealsFactIds)
         : [];
       const nextEvidence = appendUnique(prev.discoveredEvidenceIds, evidenceId);
       const nextInspected = appendUnique(prev.inspectedEvidenceIds, evidenceId);
-      const nextFacts = mergeUnique(prev.discoveredFactIds, [...revealsFactIds, ...detailFacts]);
+      const requestedFacts = revealsFactIds ?? detailFacts;
+      const nextFacts = mergeUnique(
+        prev.discoveredFactIds,
+        requestedFacts.filter((id) => detailFacts.includes(id)),
+      );
       const nextLocations = mergeUnique(
         prev.unlockedLocationIds,
         computeUnlockedLocations(prev.activeCase, nextEvidence, nextFacts),
@@ -222,11 +272,20 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   completeForensicPuzzle: (evidenceId) => {
-    set((prev) => ({
-      discoveredEvidenceIds: appendUnique(prev.discoveredEvidenceIds, evidenceId),
-      inspectedEvidenceIds: appendUnique(prev.inspectedEvidenceIds, evidenceId),
-      solvedForensicIds: appendUnique(prev.solvedForensicIds, evidenceId),
-    }));
+    set((prev) => {
+      const evidence = prev.activeCase?.evidence.find((item) => item.id === evidenceId);
+      if (
+        !evidence ||
+        evidence.forensicPuzzleType === 'none' ||
+        !prev.discoveredEvidenceIds.includes(evidenceId)
+      )
+        return prev;
+      return {
+        discoveredEvidenceIds: appendUnique(prev.discoveredEvidenceIds, evidenceId),
+        inspectedEvidenceIds: appendUnique(prev.inspectedEvidenceIds, evidenceId),
+        solvedForensicIds: appendUnique(prev.solvedForensicIds, evidenceId),
+      };
+    });
     get().evaluateDecisiveDeductions();
   },
 
@@ -513,14 +572,21 @@ export const useGameStore = create<GameState>((set, get) => ({
       boardLayout: state.boardLayout,
       notes: state.notes,
       dialogueHistory: state.dialogueHistory,
-      accusationDraft: null,
+      accusationDraft: state.accusationDraft,
+      caseDefinition: state.activeCase,
+      lastEvaluation: state.lastEvaluation,
+      timelineProgress: state.timelineProgress,
+      timeLimitSeconds: state.timeLimitSeconds,
+      hintsUsed: state.hintsUsed,
+      unlockedHintTier: state.unlockedHintTier,
     };
   },
 
   restoreFromSave: (caseDef, save) => {
     set({
       activeCase: caseDef,
-      currentPhase: save.currentPhase,
+      currentPhase:
+        save.currentPhase === 'resolved' && !save.lastEvaluation ? 'accusation' : save.currentPhase,
       currentLocationId: save.currentLocationId,
       playTimeSeconds: save.playTimeSeconds,
       discoveredEvidenceIds: save.discoveredEvidenceIds,
@@ -534,7 +600,18 @@ export const useGameStore = create<GameState>((set, get) => ({
       boardLayout: save.boardLayout,
       notes: save.notes,
       dialogueHistory: save.dialogueHistory,
-      lastEvaluation: null,
+      lastEvaluation: save.lastEvaluation ?? null,
+      accusationDraft: save.accusationDraft ?? null,
+      timelineProgress: save.timelineProgress ?? {
+        caseId: caseDef.caseId,
+        orderIds: [],
+        customClaims: [],
+        tagOverrides: {},
+        compareIds: [],
+      },
+      timeLimitSeconds: save.timeLimitSeconds ?? null,
+      hintsUsed: save.hintsUsed ?? 0,
+      unlockedHintTier: save.unlockedHintTier ?? 0,
     });
   },
 
@@ -556,5 +633,16 @@ export const useGameStore = create<GameState>((set, get) => ({
       notes: [],
       dialogueHistory: [],
       lastEvaluation: null,
+      accusationDraft: null,
+      timelineProgress: {
+        caseId: null,
+        orderIds: [],
+        customClaims: [],
+        tagOverrides: {},
+        compareIds: [],
+      },
+      timeLimitSeconds: null,
+      hintsUsed: 0,
+      unlockedHintTier: 0,
     }),
 }));

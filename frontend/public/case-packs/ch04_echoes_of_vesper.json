@@ -1,0 +1,1321 @@
+{
+  "caseId": "ch04_echoes_of_vesper",
+  "seed": "paradox-chapter-04-echoes-vesper",
+  "generatorVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "chapter": 4,
+  "mode": "story",
+  "difficulty": "inspector",
+  "title": "Chapter IV — Echoes of Vesper",
+  "subtitle": "An abandoned platform terminal and a falsified railway signal tape.",
+  "synopsis": "Valerie Ashworth was found dead inside Suite 407 Vestibule after 22:18. 7 insiders remain within the cordoned premises—expose the falsified alibi and trace the real motive.",
+  "themePreset": "winter-silence",
+  "incident": {
+    "id": "inc_ch04_echoes_of_vesper",
+    "title": "Frost on Platform Four",
+    "summary": "Valerie Ashworth suffered targeted asphyxiation inside a locked signal cabin inside Suite 407 Vestibule.",
+    "incidentType": "sabotage",
+    "occurredAt": "22:18",
+    "locationId": "loc_hotel_1",
+    "discoveryTime": "23:05",
+    "weather": "Heavy midnight rain",
+    "atmosphereTags": [
+      "noir",
+      "rain",
+      "inspector"
+    ]
+  },
+  "victim": {
+    "id": "vic_primary",
+    "name": "Valerie Ashworth",
+    "age": 55,
+    "occupation": "Bureau Cryptographer",
+    "background": "Prominent figure whose scheduled audit threatened hidden interests inside Upper Suite.",
+    "causeOfDeath": "Targeted asphyxiation inside a locked signal cabin",
+    "timeOfDeathWindow": {
+      "earliest": "22:15",
+      "latest": "22:25"
+    },
+    "lastSeenLocationId": "loc_hotel_1",
+    "lastSeenAt": "22:00"
+  },
+  "culpritId": "char_clara_rostova",
+  "motive": {
+    "id": "mot_financial",
+    "category": "financial",
+    "summary": "Covering an unauthorized midnight wire before bank reconciliation",
+    "detailedReasoning": "Clara Rostova faced immediate insolvency after unauthorized escrow draws; Valerie Ashworth refused to countersign the cover transfer.",
+    "targetCharacterId": "vic_primary",
+    "supportingFactIds": [
+      "fact_culprit_motive",
+      "fact_audit_pressure"
+    ],
+    "relatedEvidenceIds": [
+      "ev_motive_ledger"
+    ]
+  },
+  "opportunity": {
+    "id": "opp_primary",
+    "eventId": "evt_incident_act",
+    "locationId": "loc_hotel_1",
+    "windowStart": "22:15",
+    "windowEnd": "22:25",
+    "mechanism": "Confronted Valerie Ashworth in Suite 407 Vestibule, then staged the 22:45 marker.",
+    "accessMethod": "Retreated via Silent Gallery Wing using the brass annex latch key.",
+    "alibiWeakness": "Clara Rostova claims to have witnessed a 22:45 chime/signal that stopped at 22:18.",
+    "corroboratingEvidenceIds": [
+      "ev_forensic_anchor",
+      "ev_scene_trace"
+    ]
+  },
+  "characters": [
+    {
+      "id": "char_arthur_lowe",
+      "name": "Arthur Lowe",
+      "age": 45,
+      "occupation": "Sound Engineer",
+      "background": "Maintained private dictaphone relays and acoustic surveillance buffers.",
+      "personality": "Restless, detail-obsessed, averse to eye contact.",
+      "speakingStyle": "Fragmented thoughts interspersed with technical timecodes.",
+      "emotionalState": {
+        "primary": "nervous",
+        "intensity": 56,
+        "composure": 58
+      },
+      "initialTrust": 58,
+      "stress": 30,
+      "cooperation": 70,
+      "publicTestimony": "I passed the corridor outside Suite 407 Vestibule around 22:18 and heard a sharp snap followed by silence—there was no 22:45 signal.",
+      "knownFactIds": [
+        "fact_witness_corridor_time"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_0"
+      ],
+      "outfitPalette": {
+        "primary": "#1A2024",
+        "secondary": "#0E1215",
+        "accent": "#527D87"
+      },
+      "voicePitch": 0.96,
+      "isSuspect": true
+    },
+    {
+      "id": "char_beatrice_hale",
+      "name": "Beatrice Hale",
+      "age": 46,
+      "occupation": "Private Secretary",
+      "background": "Handled sealed correspondence and confidential calendar appointments.",
+      "personality": "Devoted, tense, protective of locked desk drawers.",
+      "speakingStyle": "Crisp, deferential tone concealing quiet anxiety.",
+      "emotionalState": {
+        "primary": "defensive",
+        "intensity": 53,
+        "composure": 68
+      },
+      "initialTrust": 43,
+      "stress": 26,
+      "cooperation": 45,
+      "publicTestimony": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_1"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_1"
+      ],
+      "outfitPalette": {
+        "primary": "#1E1D26",
+        "secondary": "#111016",
+        "accent": "#B89B65"
+      },
+      "voicePitch": 1.06,
+      "isSuspect": true
+    },
+    {
+      "id": "char_nadia_korsak",
+      "name": "Nadia Korsak",
+      "age": 33,
+      "occupation": "Restoration Chemist",
+      "background": "Supplied specialized pigments and trace solvents to the estate.",
+      "personality": "Analytical, sharp-tongued, skeptical of authority.",
+      "speakingStyle": "Crisp clinical terminology with dry understatement.",
+      "emotionalState": {
+        "primary": "calculating",
+        "intensity": 35,
+        "composure": 58
+      },
+      "initialTrust": 37,
+      "stress": 39,
+      "cooperation": 45,
+      "publicTestimony": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_2"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_2"
+      ],
+      "outfitPalette": {
+        "primary": "#142228",
+        "secondary": "#0C1216",
+        "accent": "#527D87"
+      },
+      "voicePitch": 1.12,
+      "isSuspect": true
+    },
+    {
+      "id": "char_julian_mercer",
+      "name": "Julian Mercer",
+      "age": 37,
+      "occupation": "Senior Horologist",
+      "background": "Managed estate restoration contracts for eight years before an audit was ordered.",
+      "personality": "Meticulous, guarded, proud of technical precision.",
+      "speakingStyle": "Measured cadence anchored in exact minutes and mechanical details.",
+      "emotionalState": {
+        "primary": "guarded",
+        "intensity": 37,
+        "composure": 76
+      },
+      "initialTrust": 39,
+      "stress": 30,
+      "cooperation": 59,
+      "publicTestimony": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_3"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_3"
+      ],
+      "outfitPalette": {
+        "primary": "#171D29",
+        "secondary": "#252C36",
+        "accent": "#B89B65"
+      },
+      "voicePitch": 0.92,
+      "isSuspect": true
+    },
+    {
+      "id": "char_marcus_bell",
+      "name": "Marcus Bell",
+      "age": 49,
+      "occupation": "Private Financier",
+      "background": "Extended quiet high-interest credit lines to prominent Vesper patrons.",
+      "personality": "Blunt, impatient, protective of private ledger arrangements.",
+      "speakingStyle": "Clipped, transactional sentences.",
+      "emotionalState": {
+        "primary": "defensive",
+        "intensity": 49,
+        "composure": 71
+      },
+      "initialTrust": 45,
+      "stress": 44,
+      "cooperation": 49,
+      "publicTestimony": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_4"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_4"
+      ],
+      "outfitPalette": {
+        "primary": "#1E2128",
+        "secondary": "#111317",
+        "accent": "#8F303B"
+      },
+      "voicePitch": 0.85,
+      "isSuspect": true
+    },
+    {
+      "id": "char_soren_lindqvist",
+      "name": "Soren Lindqvist",
+      "age": 51,
+      "occupation": "Rail Dispatcher",
+      "background": "Coordinated private charter departures through the old terminal yard.",
+      "personality": "Stoic, fatalistic, observant of midnight schedules.",
+      "speakingStyle": "Sparse, direct statements anchored to bell schedules.",
+      "emotionalState": {
+        "primary": "calm",
+        "intensity": 30,
+        "composure": 60
+      },
+      "initialTrust": 53,
+      "stress": 42,
+      "cooperation": 58,
+      "publicTestimony": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_5"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_5"
+      ],
+      "outfitPalette": {
+        "primary": "#1B1F26",
+        "secondary": "#101218",
+        "accent": "#8F303B"
+      },
+      "voicePitch": 0.83,
+      "isSuspect": true
+    },
+    {
+      "id": "char_clara_rostova",
+      "name": "Clara Rostova",
+      "age": 42,
+      "occupation": "Collection Archivist",
+      "background": "Cataloged private vaults across Vesper City while protecting family letters.",
+      "personality": "Observant, anxious under pressure, fiercely discreet.",
+      "speakingStyle": "Polished, literary phrasing punctuated by cautious pauses.",
+      "emotionalState": {
+        "primary": "nervous",
+        "intensity": 46,
+        "composure": 76
+      },
+      "initialTrust": 49,
+      "stress": 40,
+      "cooperation": 62,
+      "publicTestimony": "I stayed inside Silent Gallery Wing from 22:00 to 23:00 and heard the chime echo cleanly at 22:45.",
+      "knownFactIds": [
+        "fact_culprit_motive",
+        "fact_culprit_presence",
+        "fact_audit_pressure"
+      ],
+      "hiddenSecretIds": [
+        "sec_culprit_presence"
+      ],
+      "outfitPalette": {
+        "primary": "#261C24",
+        "secondary": "#101218",
+        "accent": "#D7BE91"
+      },
+      "voicePitch": 1.09,
+      "isSuspect": true
+    }
+  ],
+  "canonicalTimeline": [
+    {
+      "id": "evt_early_arrival",
+      "timestamp": "21:40",
+      "orderIndex": 0,
+      "title": "Arthur Lowe Arrives Early",
+      "description": "Arthur Lowe steps into Signal Control Room briefly to settle an unrelated private matter before departing.",
+      "locationId": "loc_rail_station_2",
+      "participantIds": [
+        "char_arthur_lowe",
+        "vic_primary"
+      ],
+      "isKeyEvent": false,
+      "visibility": "discoverable"
+    },
+    {
+      "id": "evt_early_exit",
+      "timestamp": "22:02",
+      "orderIndex": 1,
+      "title": "Witnesses Depart Main Wing",
+      "description": "Arthur Lowe and Beatrice Hale clear the main corridor before the critical window.",
+      "locationId": "loc_rail_station_2",
+      "participantIds": [
+        "char_arthur_lowe",
+        "char_beatrice_hale"
+      ],
+      "isKeyEvent": false,
+      "visibility": "public"
+    },
+    {
+      "id": "evt_incident_act",
+      "timestamp": "22:18",
+      "orderIndex": 2,
+      "title": "Fatal Confrontation",
+      "description": "Clara Rostova confronts Valerie Ashworth inside Suite 407 Vestibule and strikes decisively, damaging the scene mechanism.",
+      "locationId": "loc_hotel_1",
+      "participantIds": [
+        "char_clara_rostova",
+        "vic_primary"
+      ],
+      "isKeyEvent": true,
+      "visibility": "hidden"
+    },
+    {
+      "id": "evt_alibi_staging",
+      "timestamp": "22:24",
+      "orderIndex": 3,
+      "title": "Staged 22:45 Alibi Manipulation",
+      "description": "Clara Rostova stages the time marker to 22:45 and slips into Silent Gallery Wing, leaving behind trace residue.",
+      "locationId": "loc_gallery_3",
+      "participantIds": [
+        "char_clara_rostova"
+      ],
+      "isKeyEvent": true,
+      "visibility": "hidden"
+    },
+    {
+      "id": "evt_scene_discovery",
+      "timestamp": "23:05",
+      "orderIndex": 4,
+      "title": "Incident Discovered",
+      "description": "Arthur Lowe raises the alarm inside Suite 407 Vestibule and Bureau lockdown begins.",
+      "locationId": "loc_hotel_1",
+      "participantIds": [
+        "char_arthur_lowe",
+        "vic_primary"
+      ],
+      "isKeyEvent": false,
+      "visibility": "public"
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_hotel_1",
+      "name": "Suite 407 Vestibule",
+      "description": "Velvet-carpeted hotel corridor ending at a magnetically sealed suite door.",
+      "zone": "Upper Suite",
+      "scenePreset": "hotel",
+      "connectedLocationIds": [
+        "loc_rail_station_2",
+        "loc_gallery_3",
+        "loc_study_4",
+        "loc_corporate_5"
+      ],
+      "unlockedByDefault": true,
+      "ambientProfile": "fluorescent_hum",
+      "hotspotCoords": {
+        "x": -3,
+        "y": 1,
+        "z": 2
+      }
+    },
+    {
+      "id": "loc_rail_station_2",
+      "name": "Signal Control Room",
+      "description": "Drafty brick dispatch cabin humming with relay switches and timetable boards.",
+      "zone": "Platform Annex",
+      "scenePreset": "rail_station",
+      "connectedLocationIds": [
+        "loc_hotel_1",
+        "loc_gallery_3",
+        "loc_study_4",
+        "loc_corporate_5"
+      ],
+      "unlockedByDefault": true,
+      "ambientProfile": "rain_window",
+      "hotspotCoords": {
+        "x": 0,
+        "y": 1,
+        "z": -2
+      }
+    },
+    {
+      "id": "loc_gallery_3",
+      "name": "Silent Gallery Wing",
+      "description": "Shadowed exhibition corridor where spotlights catch empty pedestals and security sensors.",
+      "zone": "Exhibition Hall",
+      "scenePreset": "gallery",
+      "connectedLocationIds": [
+        "loc_hotel_1",
+        "loc_rail_station_2",
+        "loc_study_4",
+        "loc_corporate_5"
+      ],
+      "unlockedByDefault": false,
+      "unlockCondition": {
+        "requiredEvidenceIds": [
+          "ev_access_key"
+        ],
+        "requiredFactIds": []
+      },
+      "ambientProfile": "exploration_drone",
+      "hotspotCoords": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      }
+    },
+    {
+      "id": "loc_study_4",
+      "name": "Private Study",
+      "description": "Timber-lined study bathed in amber desk lamp glow as rain streaks the tall window.",
+      "zone": "East Study",
+      "scenePreset": "study",
+      "connectedLocationIds": [
+        "loc_hotel_1",
+        "loc_rail_station_2",
+        "loc_gallery_3",
+        "loc_corporate_5"
+      ],
+      "unlockedByDefault": true,
+      "ambientProfile": "clock_and_rain",
+      "hotspotCoords": {
+        "x": 6,
+        "y": 1,
+        "z": -2
+      }
+    },
+    {
+      "id": "loc_corporate_5",
+      "name": "Ledger Office",
+      "description": "Vaulted records office lined with brass filing cabinets and cold fluorescent strips.",
+      "zone": "Accounting Annex",
+      "scenePreset": "corporate",
+      "connectedLocationIds": [
+        "loc_hotel_1",
+        "loc_rail_station_2",
+        "loc_gallery_3",
+        "loc_study_4"
+      ],
+      "unlockedByDefault": true,
+      "ambientProfile": "fluorescent_hum",
+      "hotspotCoords": {
+        "x": 9,
+        "y": 1,
+        "z": 2
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel_char_arthur_lowe_victim",
+      "fromCharacterId": "char_arthur_lowe",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Arthur Lowe maintained formal dealings with Valerie Ashworth.",
+      "tensionLevel": 35,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_beatrice_hale_victim",
+      "fromCharacterId": "char_beatrice_hale",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Beatrice Hale maintained formal dealings with Valerie Ashworth.",
+      "tensionLevel": 30,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_nadia_korsak_victim",
+      "fromCharacterId": "char_nadia_korsak",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Nadia Korsak maintained formal dealings with Valerie Ashworth.",
+      "tensionLevel": 34,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_julian_mercer_victim",
+      "fromCharacterId": "char_julian_mercer",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Julian Mercer maintained formal dealings with Valerie Ashworth.",
+      "tensionLevel": 33,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_marcus_bell_victim",
+      "fromCharacterId": "char_marcus_bell",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Marcus Bell maintained formal dealings with Valerie Ashworth.",
+      "tensionLevel": 45,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_soren_lindqvist_victim",
+      "fromCharacterId": "char_soren_lindqvist",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Soren Lindqvist maintained formal dealings with Valerie Ashworth.",
+      "tensionLevel": 60,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_clara_rostova_victim",
+      "fromCharacterId": "char_clara_rostova",
+      "toCharacterId": "vic_primary",
+      "type": "conflicted_insider",
+      "description": "Clara Rostova faced acute scrutiny from Valerie Ashworth over recent discrepancies.",
+      "tensionLevel": 86,
+      "isPublic": false
+    }
+  ],
+  "characterKnowledge": [
+    {
+      "characterId": "char_arthur_lowe",
+      "knownFactIds": [
+        "fact_witness_corridor_time"
+      ],
+      "witnessedEventIds": [
+        "evt_scene_discovery"
+      ],
+      "suspectedCharacterIds": [
+        "char_clara_rostova"
+      ],
+      "disclosureRules": [
+        {
+          "factId": "fact_witness_corridor_time",
+          "statement": "I heard the sharp snap inside Suite 407 Vestibule at 22:18 sharp—no chime ever sounded at 22:45.",
+          "conditionType": "always",
+          "contradictsTestimonyId": "test_char_clara_rostova"
+        }
+      ]
+    },
+    {
+      "characterId": "char_beatrice_hale",
+      "knownFactIds": [
+        "fact_innocent_alibi_1"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_1",
+          "statement": "I departed the wing before 22:05 and can verify my route on the entry register.",
+          "conditionType": "trust_threshold",
+          "minTrust": 63
+        }
+      ]
+    },
+    {
+      "characterId": "char_nadia_korsak",
+      "knownFactIds": [
+        "fact_innocent_alibi_2"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_2",
+          "statement": "I departed the wing before 22:05 and can verify my route on the entry register.",
+          "conditionType": "trust_threshold",
+          "minTrust": 57
+        }
+      ]
+    },
+    {
+      "characterId": "char_julian_mercer",
+      "knownFactIds": [
+        "fact_innocent_alibi_3"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_3",
+          "statement": "I departed the wing before 22:05 and can verify my route on the entry register.",
+          "conditionType": "trust_threshold",
+          "minTrust": 59
+        }
+      ]
+    },
+    {
+      "characterId": "char_marcus_bell",
+      "knownFactIds": [
+        "fact_innocent_alibi_4"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_4",
+          "statement": "I departed the wing before 22:05 and can verify my route on the entry register.",
+          "conditionType": "trust_threshold",
+          "minTrust": 65
+        }
+      ]
+    },
+    {
+      "characterId": "char_soren_lindqvist",
+      "knownFactIds": [
+        "fact_innocent_alibi_5"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_5",
+          "statement": "I departed the wing before 22:05 and can verify my route on the entry register.",
+          "conditionType": "trust_threshold",
+          "minTrust": 73
+        }
+      ]
+    },
+    {
+      "characterId": "char_clara_rostova",
+      "knownFactIds": [
+        "fact_audit_pressure",
+        "fact_culprit_motive",
+        "fact_culprit_presence"
+      ],
+      "witnessedEventIds": [
+        "evt_incident_act",
+        "evt_alibi_staging"
+      ],
+      "suspectedCharacterIds": [
+        "char_arthur_lowe"
+      ],
+      "disclosureRules": [
+        {
+          "factId": "fact_audit_pressure",
+          "statement": "Yes, Valerie Ashworth pressed me over pending records earlier, though that hardly proves foul play.",
+          "conditionType": "stress_threshold",
+          "minStress": 60,
+          "hintText": "Press Clara Rostova on pending audits."
+        },
+        {
+          "factId": "fact_culprit_motive",
+          "statement": "Wait—those marks on Encrypted Transfer Slip were irregular authorizations I meant to settle tomorrow!",
+          "conditionType": "evidence_presented",
+          "requiredEvidenceIds": [
+            "ev_motive_ledger"
+          ],
+          "hintText": "Present Encrypted Transfer Slip to Clara Rostova."
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_forensic_anchor",
+      "name": "Signal Box Punch Tape",
+      "category": "forensic",
+      "description": "Recovered in Suite 407 Vestibule; indicates activity at 22:45 yet mechanical fracture marks 22:18.",
+      "locationId": "loc_hotel_1",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_primary_anchor"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_anchor_time",
+          "label": "Fractured Time Marker",
+          "detailText": "Shows manual tampering occurred after 22:18.",
+          "revealsFactIds": [
+            "fact_contradicts_culprit_alibi"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "timeline_align",
+      "forensicFindings": "Relay perforation spacing confirms manual override occurred at 22:19, not 22:50.",
+      "relatedEventIds": [
+        "evt_incident_act",
+        "evt_alibi_staging"
+      ],
+      "relatedCharacterIds": [
+        "char_clara_rostova",
+        "char_arthur_lowe"
+      ],
+      "provenance": "Collected near the focal fixture in Suite 407 Vestibule.",
+      "relatedDeductionIds": [
+        "ded_alibi_shatter"
+      ],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_access_key",
+      "name": "Master Annex Latch Key",
+      "category": "physical",
+      "description": "Heavy brass latch key stamped for Silent Gallery Wing.",
+      "locationId": "loc_hotel_1",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_annex_key"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_key_stamp",
+          "label": "Keyway Engraving",
+          "detailText": "Opens Silent Gallery Wing after curfew hours.",
+          "revealsFactIds": []
+        }
+      ],
+      "forensicPuzzleType": "none",
+      "forensicFindings": "Standard master key fitted to Silent Gallery Wing.",
+      "relatedEventIds": [
+        "evt_alibi_staging"
+      ],
+      "relatedCharacterIds": [
+        "char_clara_rostova"
+      ],
+      "provenance": "Found on the side console inside Suite 407 Vestibule.",
+      "relatedDeductionIds": [],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_motive_ledger",
+      "name": "Encrypted Transfer Slip",
+      "category": "digital",
+      "description": "Locked-drawer document from Signal Control Room revealing severe financial and reputational pressure.",
+      "locationId": "loc_rail_station_2",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_motive_record"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_motive_cipher",
+          "label": "Authorizing Initials",
+          "detailText": "Links irregular discrepancies directly to Clara Rostova.",
+          "revealsFactIds": [
+            "fact_culprit_motive"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "cipher",
+      "forensicFindings": "Cipher key decodes an outbound routing code registered solely to Clara Rostova.",
+      "relatedEventIds": [
+        "evt_incident_act"
+      ],
+      "relatedCharacterIds": [
+        "char_clara_rostova"
+      ],
+      "provenance": "Secured inside Signal Control Room.",
+      "relatedDeductionIds": [
+        "ded_motive_link"
+      ],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_scene_trace",
+      "name": "Frosted Brass Token",
+      "category": "personal",
+      "description": "Dropped inside Silent Gallery Wing bearing fresh forensic trace matching Suite 407 Vestibule.",
+      "locationId": "loc_gallery_3",
+      "discoveryCondition": {
+        "type": "unlock",
+        "requiredEvidenceIds": [
+          "ev_access_key"
+        ],
+        "hotspotId": "hs_annex_trace"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_trace_match",
+          "label": "Cross-Room Trace",
+          "detailText": "Places Clara Rostova in Suite 407 Vestibule at 22:18 and Silent Gallery Wing immediately afterward.",
+          "revealsFactIds": [
+            "fact_culprit_presence"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "uv_scan",
+      "forensicFindings": "UV dye trace transfers cleanly from the cabin latch to the culprit's pocketed token.",
+      "relatedEventIds": [
+        "evt_incident_act",
+        "evt_alibi_staging"
+      ],
+      "relatedCharacterIds": [
+        "char_clara_rostova"
+      ],
+      "provenance": "Recovered beneath the counter inside Silent Gallery Wing.",
+      "relatedDeductionIds": [
+        "ded_motive_link"
+      ],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_corridor_log",
+      "name": "Corridor Entry Register",
+      "category": "digital",
+      "description": "Automated time-log verifying innocent departures prior to 22:05 in Private Study.",
+      "locationId": "loc_study_4",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_corridor_log"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_exit_entries",
+          "label": "Stamped Departures",
+          "detailText": "Confirms innocent suspects cleared the wing before 22:05.",
+          "revealsFactIds": [
+            "fact_innocents_cleared"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "document_compare",
+      "forensicFindings": "Entry log timestamps corroborate innocent suspects leaving prior to the 22:18 attack.",
+      "relatedEventIds": [
+        "evt_early_exit"
+      ],
+      "relatedCharacterIds": [
+        "char_arthur_lowe",
+        "char_beatrice_hale"
+      ],
+      "provenance": "Desk terminal inside Private Study.",
+      "relatedDeductionIds": [
+        "ded_motive_link"
+      ],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_red_herring_1",
+      "name": "Muddy Threshold Print",
+      "category": "physical",
+      "description": "Suspicious trace left near Signal Control Room earlier in the evening.",
+      "locationId": "loc_rail_station_2",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_red_1"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_red_1",
+          "label": "Timestamp Residue",
+          "detailText": "Dates the mark to 21:40 — well before the 22:18 crime.",
+          "revealsFactIds": [
+            "fact_innocent_alibi_0"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "none",
+      "forensicFindings": "Dated to 21:40, explaining Arthur Lowe's earlier unrelated visit.",
+      "relatedEventIds": [
+        "evt_early_arrival"
+      ],
+      "relatedCharacterIds": [
+        "char_arthur_lowe"
+      ],
+      "provenance": "Threshold of Signal Control Room.",
+      "relatedDeductionIds": [],
+      "isMisleading": true,
+      "misleadingExplanation": "Arthur Lowe left this trace at 21:40 while handling a private debt and exited prior to 22:05."
+    }
+  ],
+  "testimonies": [
+    {
+      "id": "test_char_arthur_lowe",
+      "characterId": "char_arthur_lowe",
+      "statement": "I passed the corridor outside Suite 407 Vestibule around 22:18 and heard a sharp snap followed by silence—there was no 22:45 signal.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_rail_station_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_beatrice_hale",
+      "characterId": "char_beatrice_hale",
+      "statement": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_rail_station_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_nadia_korsak",
+      "characterId": "char_nadia_korsak",
+      "statement": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_rail_station_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_julian_mercer",
+      "characterId": "char_julian_mercer",
+      "statement": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_rail_station_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_marcus_bell",
+      "characterId": "char_marcus_bell",
+      "statement": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_rail_station_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_soren_lindqvist",
+      "characterId": "char_soren_lindqvist",
+      "statement": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_rail_station_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_clara_rostova",
+      "characterId": "char_clara_rostova",
+      "statement": "I stayed inside Silent Gallery Wing from 22:00 to 23:00 and heard the chime echo cleanly at 22:45.",
+      "claimedTimelineEventIds": [
+        "evt_alibi_staging"
+      ],
+      "claimedLocationId": "loc_gallery_3",
+      "claimedTimeWindow": {
+        "start": "22:00",
+        "end": "23:00"
+      },
+      "isTruthful": false,
+      "contradictionIds": [
+        "ded_alibi_shatter"
+      ],
+      "contradictedByEvidenceIds": [
+        "ev_forensic_anchor",
+        "ev_scene_trace"
+      ],
+      "topicTags": [
+        "alibi",
+        "22:45"
+      ]
+    }
+  ],
+  "innocentSecrets": [
+    {
+      "id": "sec_innocent_1",
+      "characterId": "char_arthur_lowe",
+      "summary": "Arthur Lowe visited briefly at 21:40 regarding an embarrassing private matter.",
+      "reasonForHiding": "Feared reputational exposure unrelated to the crime.",
+      "relatedEvidenceIds": [
+        "ev_red_herring_1"
+      ],
+      "relatedFactIds": [
+        "fact_innocent_alibi_0"
+      ],
+      "isRedHerring": true
+    }
+  ],
+  "decisiveDeductions": [
+    {
+      "id": "ded_alibi_shatter",
+      "title": "Shattered 22:45 Alibi",
+      "conclusion": "Signal Box Punch Tape and Arthur Lowe's witness testimony prove the incident happened at 22:18, invalidating Clara Rostova's 22:45 alibi.",
+      "requiredEvidenceIds": [
+        "ev_forensic_anchor"
+      ],
+      "requiredTestimonyIds": [
+        "test_char_clara_rostova",
+        "test_char_arthur_lowe"
+      ],
+      "requiredFactIds": [
+        "fact_contradicts_culprit_alibi",
+        "fact_witness_corridor_time"
+      ],
+      "disprovesCharacterIds": [],
+      "implicatesCharacterId": "char_clara_rostova",
+      "points": 50
+    },
+    {
+      "id": "ded_motive_link",
+      "title": "Embezzled Escrow Transfer & Scene Trace",
+      "conclusion": "Encrypted Transfer Slip and Frosted Brass Token tie Clara Rostova directly to motive and scene presence while clearing innocent suspects.",
+      "requiredEvidenceIds": [
+        "ev_motive_ledger",
+        "ev_scene_trace"
+      ],
+      "requiredTestimonyIds": [],
+      "requiredFactIds": [
+        "fact_culprit_motive",
+        "fact_culprit_presence"
+      ],
+      "disprovesCharacterIds": [
+        "char_arthur_lowe",
+        "char_beatrice_hale",
+        "char_nadia_korsak",
+        "char_julian_mercer",
+        "char_marcus_bell",
+        "char_soren_lindqvist"
+      ],
+      "implicatesCharacterId": "char_clara_rostova",
+      "points": 50
+    }
+  ],
+  "proofConditions": {
+    "requiredCulpritId": "char_clara_rostova",
+    "requiredMotiveId": "mot_financial",
+    "requiredOpportunityEventId": "evt_incident_act",
+    "minimumSupportingEvidenceCount": 2,
+    "requiredEvidenceIds": [
+      "ev_forensic_anchor",
+      "ev_motive_ledger",
+      "ev_scene_trace"
+    ],
+    "requiredContradictoryTestimonyIds": [
+      "test_char_clara_rostova"
+    ],
+    "requiredKeyEventIds": [
+      "evt_incident_act",
+      "evt_alibi_staging"
+    ],
+    "minimumDeductionScore": 70
+  },
+  "knowledgeGraph": {
+    "nodes": [
+      {
+        "id": "n_char_arthur_lowe",
+        "type": "Character",
+        "label": "Arthur Lowe",
+        "refId": "char_arthur_lowe"
+      },
+      {
+        "id": "n_char_beatrice_hale",
+        "type": "Character",
+        "label": "Beatrice Hale",
+        "refId": "char_beatrice_hale"
+      },
+      {
+        "id": "n_char_nadia_korsak",
+        "type": "Character",
+        "label": "Nadia Korsak",
+        "refId": "char_nadia_korsak"
+      },
+      {
+        "id": "n_char_julian_mercer",
+        "type": "Character",
+        "label": "Julian Mercer",
+        "refId": "char_julian_mercer"
+      },
+      {
+        "id": "n_char_marcus_bell",
+        "type": "Character",
+        "label": "Marcus Bell",
+        "refId": "char_marcus_bell"
+      },
+      {
+        "id": "n_char_soren_lindqvist",
+        "type": "Character",
+        "label": "Soren Lindqvist",
+        "refId": "char_soren_lindqvist"
+      },
+      {
+        "id": "n_char_clara_rostova",
+        "type": "Character",
+        "label": "Clara Rostova",
+        "refId": "char_clara_rostova"
+      },
+      {
+        "id": "n_loc_hotel_1",
+        "type": "Location",
+        "label": "Suite 407 Vestibule",
+        "refId": "loc_hotel_1"
+      },
+      {
+        "id": "n_loc_rail_station_2",
+        "type": "Location",
+        "label": "Signal Control Room",
+        "refId": "loc_rail_station_2"
+      },
+      {
+        "id": "n_loc_gallery_3",
+        "type": "Location",
+        "label": "Silent Gallery Wing",
+        "refId": "loc_gallery_3"
+      },
+      {
+        "id": "n_loc_study_4",
+        "type": "Location",
+        "label": "Private Study",
+        "refId": "loc_study_4"
+      },
+      {
+        "id": "n_loc_corporate_5",
+        "type": "Location",
+        "label": "Ledger Office",
+        "refId": "loc_corporate_5"
+      },
+      {
+        "id": "n_ev_forensic_anchor",
+        "type": "Evidence",
+        "label": "Signal Box Punch Tape",
+        "refId": "ev_forensic_anchor"
+      },
+      {
+        "id": "n_ev_access_key",
+        "type": "Evidence",
+        "label": "Master Annex Latch Key",
+        "refId": "ev_access_key"
+      },
+      {
+        "id": "n_ev_motive_ledger",
+        "type": "Evidence",
+        "label": "Encrypted Transfer Slip",
+        "refId": "ev_motive_ledger"
+      },
+      {
+        "id": "n_ev_scene_trace",
+        "type": "Evidence",
+        "label": "Frosted Brass Token",
+        "refId": "ev_scene_trace"
+      },
+      {
+        "id": "n_ev_corridor_log",
+        "type": "Evidence",
+        "label": "Corridor Entry Register",
+        "refId": "ev_corridor_log"
+      },
+      {
+        "id": "n_ev_red_herring_1",
+        "type": "Evidence",
+        "label": "Muddy Threshold Print",
+        "refId": "ev_red_herring_1"
+      },
+      {
+        "id": "n_mot_financial",
+        "type": "Motive",
+        "label": "Embezzled Escrow Transfer",
+        "refId": "mot_financial"
+      },
+      {
+        "id": "n_evt_incident_act",
+        "type": "Event",
+        "label": "Fatal Confrontation (22:18)",
+        "refId": "evt_incident_act"
+      },
+      {
+        "id": "n_test_char_clara_rostova",
+        "type": "Testimony",
+        "label": "Clara Rostova's 22:45 Alibi",
+        "refId": "test_char_clara_rostova"
+      },
+      {
+        "id": "n_ded_alibi_shatter",
+        "type": "Deduction",
+        "label": "Shattered 22:45 Alibi",
+        "refId": "ded_alibi_shatter"
+      },
+      {
+        "id": "n_ded_motive_link",
+        "type": "Deduction",
+        "label": "Embezzled Escrow Transfer & Scene Trace",
+        "refId": "ded_motive_link"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_culprit_present",
+        "source": "n_char_clara_rostova",
+        "target": "n_evt_incident_act",
+        "type": "WAS_PRESENT_AT",
+        "weight": 1,
+        "isHidden": true
+      },
+      {
+        "id": "e_anchor_contradicts",
+        "source": "n_ev_forensic_anchor",
+        "target": "n_test_char_clara_rostova",
+        "type": "CONTRADICTS",
+        "weight": 1
+      },
+      {
+        "id": "e_motive_supports",
+        "source": "n_ev_motive_ledger",
+        "target": "n_mot_financial",
+        "type": "SUPPORTS",
+        "weight": 0.95
+      },
+      {
+        "id": "e_trace_belongs",
+        "source": "n_ev_scene_trace",
+        "target": "n_char_clara_rostova",
+        "type": "BELONGS_TO",
+        "weight": 1
+      },
+      {
+        "id": "e_trace_confirms",
+        "source": "n_ev_scene_trace",
+        "target": "n_evt_incident_act",
+        "type": "CONFIRMS",
+        "weight": 0.92
+      },
+      {
+        "id": "e_witness_knows",
+        "source": "n_char_arthur_lowe",
+        "target": "n_ev_forensic_anchor",
+        "type": "KNOWS",
+        "weight": 0.85
+      },
+      {
+        "id": "e_ded_rel",
+        "source": "n_ded_alibi_shatter",
+        "target": "n_loc_hotel_1",
+        "type": "RELATED_TO",
+        "weight": 0.9
+      },
+      {
+        "id": "e_red_rules_out",
+        "source": "n_ev_red_herring_1",
+        "target": "n_evt_incident_act",
+        "type": "RULES_OUT",
+        "weight": 0.75
+      }
+    ]
+  }
+}

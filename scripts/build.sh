@@ -22,7 +22,6 @@ cd "$ROOT_DIR/frontend"
 if [ "$OFFLINE_MODE" = true ]; then
   export VITE_OFFLINE_ONLY=true
 fi
-npx tsc --noEmit
 npm run build
 
 echo "[PARADOX] Frontend bundle ready at frontend/dist/"

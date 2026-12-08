@@ -19,7 +19,8 @@ done
 
 echo "[PARADOX] Running frontend typecheck, lint, and unit tests..."
 cd "$ROOT_DIR/frontend"
-npx tsc --noEmit
+npm run typecheck
+npm run format:check
 npm run lint
 npm run test -- --run
 

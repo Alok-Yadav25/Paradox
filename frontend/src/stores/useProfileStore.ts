@@ -58,6 +58,8 @@ function toProfileRecord(state: ProfileState): ProfileRecord {
   };
 }
 
+let profileMutationEpoch = 0;
+
 function persistProfile(state: ProfileState): void {
   void saveProfileToDb(toProfileRecord(state)).catch(() => {
     // Non-fatal in environments without IndexedDB.
@@ -85,6 +87,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
   customCasePacks: [],
 
   setDetectiveName: (name) => {
+    profileMutationEpoch += 1;
     const trimmed = name.trim().slice(0, 48) || 'Detective';
     set({ detectiveName: trimmed });
     persistProfile(get());
@@ -92,6 +95,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
 
   awardXp: (amount) => {
     if (amount <= 0) return;
+    profileMutationEpoch += 1;
     set((prev) => {
       const nextXp = prev.xp + Math.round(amount);
       return {
@@ -103,6 +107,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
   },
 
   recordCaseSolved: async (completion) => {
+    profileMutationEpoch += 1;
     set((prev) => {
       const nextSolved =
         completion.culpritMatched && !prev.solvedCaseIds.includes(completion.caseId)
@@ -124,6 +129,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
   },
 
   recordDailyChallenge: async (record) => {
+    profileMutationEpoch += 1;
     set((prev) => {
       let nextStreak = prev.currentStreak;
       if (record.completed) {
@@ -149,6 +155,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
   unlockAchievement: (id, title) => {
     const existing = get().achievements.some((a) => a.id === id);
     if (existing) return;
+    profileMutationEpoch += 1;
     set((prev) => ({
       achievements: [...prev.achievements, { id, title, unlockedAt: new Date().toISOString() }],
     }));
@@ -163,6 +170,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
         error: parsed.error.issues[0]?.message ?? 'Case pack failed schema validation.',
       };
     }
+    profileMutationEpoch += 1;
     const validCase = parsed.data as GroundTruth;
     set((prev) => ({
       customCasePacks: [
@@ -175,6 +183,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
   },
 
   removeCustomCasePack: (caseId) => {
+    profileMutationEpoch += 1;
     set((prev) => ({
       customCasePacks: prev.customCasePacks.filter((c) => c.caseId !== caseId),
     }));
@@ -182,8 +191,13 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
   },
 
   hydrateProfile: async () => {
+    const startEpoch = profileMutationEpoch;
     try {
       const saved = await loadProfileFromDb();
+      if (profileMutationEpoch !== startEpoch) {
+        set({ hydrated: true });
+        return;
+      }
       if (saved) {
         const validPacks: GroundTruth[] = [];
         for (const item of saved.customCases ?? []) {
@@ -213,6 +227,7 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
   },
 
   resetProfile: () => {
+    profileMutationEpoch += 1;
     set({
       hydrated: true,
       detectiveName: 'Detective Vance',

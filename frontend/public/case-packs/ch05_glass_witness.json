@@ -1,0 +1,1323 @@
+{
+  "caseId": "ch05_glass_witness",
+  "seed": "paradox-chapter-05-glass-witness",
+  "generatorVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "chapter": 5,
+  "mode": "story",
+  "difficulty": "inspector",
+  "title": "Chapter V — The Glass Witness",
+  "subtitle": "Reflections across rain-wet glass expose a two-stage cover-up.",
+  "synopsis": "Henrik Lindholm was found dead inside Rain-Swept Conservatory after 22:18. 7 insiders remain within the cordoned premises—expose the falsified alibi and trace the real motive.",
+  "themePreset": "midnight-noir",
+  "incident": {
+    "id": "inc_ch05_glass_witness",
+    "title": "The Varnished Lie",
+    "summary": "Henrik Lindholm suffered aerosolized toxin concealed inside a restoration atomizer inside Rain-Swept Conservatory.",
+    "incidentType": "poisoning",
+    "occurredAt": "22:18",
+    "locationId": "loc_conservatory_1",
+    "discoveryTime": "23:05",
+    "weather": "Heavy midnight rain",
+    "atmosphereTags": [
+      "noir",
+      "rain",
+      "inspector"
+    ]
+  },
+  "victim": {
+    "id": "vic_primary",
+    "name": "Henrik Lindholm",
+    "age": 61,
+    "occupation": "Master Archivist",
+    "background": "Prominent figure whose scheduled audit threatened hidden interests inside Glass Annex.",
+    "causeOfDeath": "Aerosolized toxin concealed inside a restoration atomizer",
+    "timeOfDeathWindow": {
+      "earliest": "22:15",
+      "latest": "22:25"
+    },
+    "lastSeenLocationId": "loc_conservatory_1",
+    "lastSeenAt": "22:00"
+  },
+  "culpritId": "char_clara_rostova",
+  "motive": {
+    "id": "mot_coverup",
+    "category": "coverup",
+    "summary": "Concealing systematic falsification of provenance and inventory ledgers",
+    "detailedReasoning": "Clara Rostova diverted high-value holdings for months; Henrik Lindholm scheduled a morning audit that would expose forged sign-offs.",
+    "targetCharacterId": "vic_primary",
+    "supportingFactIds": [
+      "fact_culprit_motive",
+      "fact_audit_pressure"
+    ],
+    "relatedEvidenceIds": [
+      "ev_motive_ledger"
+    ]
+  },
+  "opportunity": {
+    "id": "opp_primary",
+    "eventId": "evt_incident_act",
+    "locationId": "loc_conservatory_1",
+    "windowStart": "22:15",
+    "windowEnd": "22:25",
+    "mechanism": "Confronted Henrik Lindholm in Rain-Swept Conservatory, then staged the 22:45 marker.",
+    "accessMethod": "Retreated via Suite 407 Vestibule using the brass annex latch key.",
+    "alibiWeakness": "Clara Rostova claims to have witnessed a 22:45 chime/signal that stopped at 22:18.",
+    "corroboratingEvidenceIds": [
+      "ev_forensic_anchor",
+      "ev_scene_trace"
+    ]
+  },
+  "characters": [
+    {
+      "id": "char_soren_lindqvist",
+      "name": "Soren Lindqvist",
+      "age": 51,
+      "occupation": "Rail Dispatcher",
+      "background": "Coordinated private charter departures through the old terminal yard.",
+      "personality": "Stoic, fatalistic, observant of midnight schedules.",
+      "speakingStyle": "Sparse, direct statements anchored to bell schedules.",
+      "emotionalState": {
+        "primary": "calm",
+        "intensity": 35,
+        "composure": 79
+      },
+      "initialTrust": 43,
+      "stress": 32,
+      "cooperation": 51,
+      "publicTestimony": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_0"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_0"
+      ],
+      "outfitPalette": {
+        "primary": "#1B1F26",
+        "secondary": "#101218",
+        "accent": "#8F303B"
+      },
+      "voicePitch": 0.83,
+      "isSuspect": true
+    },
+    {
+      "id": "char_clara_rostova",
+      "name": "Clara Rostova",
+      "age": 42,
+      "occupation": "Collection Archivist",
+      "background": "Cataloged private vaults across Vesper City while protecting family letters.",
+      "personality": "Observant, anxious under pressure, fiercely discreet.",
+      "speakingStyle": "Polished, literary phrasing punctuated by cautious pauses.",
+      "emotionalState": {
+        "primary": "nervous",
+        "intensity": 46,
+        "composure": 76
+      },
+      "initialTrust": 52,
+      "stress": 40,
+      "cooperation": 46,
+      "publicTestimony": "I stayed inside Suite 407 Vestibule from 22:00 to 23:00 and heard the chime echo cleanly at 22:45.",
+      "knownFactIds": [
+        "fact_culprit_motive",
+        "fact_culprit_presence",
+        "fact_audit_pressure"
+      ],
+      "hiddenSecretIds": [
+        "sec_culprit_presence"
+      ],
+      "outfitPalette": {
+        "primary": "#261C24",
+        "secondary": "#101218",
+        "accent": "#D7BE91"
+      },
+      "voicePitch": 1.09,
+      "isSuspect": true
+    },
+    {
+      "id": "char_evelyn_cross",
+      "name": "Evelyn Cross",
+      "age": 31,
+      "occupation": "Gallery Appraiser",
+      "background": "Authenticated contested acquisitions and disputed provenance records.",
+      "personality": "Poised, ambitious, visibly rattled when proven wrong.",
+      "speakingStyle": "Articulate, poised statements that tighten under scrutiny.",
+      "emotionalState": {
+        "primary": "calculating",
+        "intensity": 55,
+        "composure": 80
+      },
+      "initialTrust": 58,
+      "stress": 38,
+      "cooperation": 70,
+      "publicTestimony": "I passed the corridor outside Rain-Swept Conservatory around 22:18 and heard a sharp snap followed by silence—there was no 22:45 signal.",
+      "knownFactIds": [
+        "fact_witness_corridor_time"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_2"
+      ],
+      "outfitPalette": {
+        "primary": "#281C1E",
+        "secondary": "#140F10",
+        "accent": "#D7BE91"
+      },
+      "voicePitch": 1.15,
+      "isSuspect": true
+    },
+    {
+      "id": "char_helena_vane",
+      "name": "Helena Vane",
+      "age": 39,
+      "occupation": "Night Concierge",
+      "background": "Oversaw late-evening keycards and switchboard relays for the inner wing.",
+      "personality": "Attentive, weary, quietly loyal to long-time guests.",
+      "speakingStyle": "Low, hushed voice attentive to footsteps and doors.",
+      "emotionalState": {
+        "primary": "guarded",
+        "intensity": 28,
+        "composure": 71
+      },
+      "initialTrust": 51,
+      "stress": 34,
+      "cooperation": 62,
+      "publicTestimony": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_3"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_3"
+      ],
+      "outfitPalette": {
+        "primary": "#21242E",
+        "secondary": "#12141B",
+        "accent": "#969BA8"
+      },
+      "voicePitch": 1.04,
+      "isSuspect": true
+    },
+    {
+      "id": "char_julian_mercer",
+      "name": "Julian Mercer",
+      "age": 37,
+      "occupation": "Senior Horologist",
+      "background": "Managed estate restoration contracts for eight years before an audit was ordered.",
+      "personality": "Meticulous, guarded, proud of technical precision.",
+      "speakingStyle": "Measured cadence anchored in exact minutes and mechanical details.",
+      "emotionalState": {
+        "primary": "guarded",
+        "intensity": 37,
+        "composure": 70
+      },
+      "initialTrust": 55,
+      "stress": 38,
+      "cooperation": 52,
+      "publicTestimony": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_4"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_4"
+      ],
+      "outfitPalette": {
+        "primary": "#171D29",
+        "secondary": "#252C36",
+        "accent": "#B89B65"
+      },
+      "voicePitch": 0.92,
+      "isSuspect": true
+    },
+    {
+      "id": "char_nadia_korsak",
+      "name": "Nadia Korsak",
+      "age": 33,
+      "occupation": "Restoration Chemist",
+      "background": "Supplied specialized pigments and trace solvents to the estate.",
+      "personality": "Analytical, sharp-tongued, skeptical of authority.",
+      "speakingStyle": "Crisp clinical terminology with dry understatement.",
+      "emotionalState": {
+        "primary": "calculating",
+        "intensity": 38,
+        "composure": 55
+      },
+      "initialTrust": 41,
+      "stress": 44,
+      "cooperation": 51,
+      "publicTestimony": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_5"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_5"
+      ],
+      "outfitPalette": {
+        "primary": "#142228",
+        "secondary": "#0C1216",
+        "accent": "#527D87"
+      },
+      "voicePitch": 1.12,
+      "isSuspect": true
+    },
+    {
+      "id": "char_victor_sterling",
+      "name": "Victor Sterling",
+      "age": 56,
+      "occupation": "Estate Counsel",
+      "background": "Drafted revised wills and trusteeships in the weeks prior to the incident.",
+      "personality": "Formal, composed, quick to invoke privilege.",
+      "speakingStyle": "Deliberate legalistic phrasing.",
+      "emotionalState": {
+        "primary": "calm",
+        "intensity": 38,
+        "composure": 60
+      },
+      "initialTrust": 44,
+      "stress": 29,
+      "cooperation": 46,
+      "publicTestimony": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "knownFactIds": [
+        "fact_innocent_alibi_6"
+      ],
+      "hiddenSecretIds": [
+        "sec_innocent_6"
+      ],
+      "outfitPalette": {
+        "primary": "#1D1A18",
+        "secondary": "#100F0E",
+        "accent": "#B89B65"
+      },
+      "voicePitch": 0.81,
+      "isSuspect": true
+    }
+  ],
+  "canonicalTimeline": [
+    {
+      "id": "evt_early_arrival",
+      "timestamp": "21:40",
+      "orderIndex": 0,
+      "title": "Soren Lindqvist Arrives Early",
+      "description": "Soren Lindqvist steps into Signal Control Room briefly to settle an unrelated private matter before departing.",
+      "locationId": "loc_rail_station_2",
+      "participantIds": [
+        "char_soren_lindqvist",
+        "vic_primary"
+      ],
+      "isKeyEvent": false,
+      "visibility": "discoverable"
+    },
+    {
+      "id": "evt_early_exit",
+      "timestamp": "22:02",
+      "orderIndex": 1,
+      "title": "Witnesses Depart Main Wing",
+      "description": "Soren Lindqvist and Evelyn Cross clear the main corridor before the critical window.",
+      "locationId": "loc_rail_station_2",
+      "participantIds": [
+        "char_soren_lindqvist",
+        "char_evelyn_cross"
+      ],
+      "isKeyEvent": false,
+      "visibility": "public"
+    },
+    {
+      "id": "evt_incident_act",
+      "timestamp": "22:18",
+      "orderIndex": 2,
+      "title": "Fatal Confrontation",
+      "description": "Clara Rostova confronts Henrik Lindholm inside Rain-Swept Conservatory and strikes decisively, damaging the scene mechanism.",
+      "locationId": "loc_conservatory_1",
+      "participantIds": [
+        "char_clara_rostova",
+        "vic_primary"
+      ],
+      "isKeyEvent": true,
+      "visibility": "hidden"
+    },
+    {
+      "id": "evt_alibi_staging",
+      "timestamp": "22:24",
+      "orderIndex": 3,
+      "title": "Staged 22:45 Alibi Manipulation",
+      "description": "Clara Rostova stages the time marker to 22:45 and slips into Suite 407 Vestibule, leaving behind trace residue.",
+      "locationId": "loc_hotel_3",
+      "participantIds": [
+        "char_clara_rostova"
+      ],
+      "isKeyEvent": true,
+      "visibility": "hidden"
+    },
+    {
+      "id": "evt_scene_discovery",
+      "timestamp": "23:05",
+      "orderIndex": 4,
+      "title": "Incident Discovered",
+      "description": "Evelyn Cross raises the alarm inside Rain-Swept Conservatory and Bureau lockdown begins.",
+      "locationId": "loc_conservatory_1",
+      "participantIds": [
+        "char_evelyn_cross",
+        "vic_primary"
+      ],
+      "isKeyEvent": false,
+      "visibility": "public"
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_conservatory_1",
+      "name": "Rain-Swept Conservatory",
+      "description": "Iron-mullioned glasshouse overlooking wet stone pathways and storm drains.",
+      "zone": "Glass Annex",
+      "scenePreset": "conservatory",
+      "connectedLocationIds": [
+        "loc_rail_station_2",
+        "loc_hotel_3",
+        "loc_gallery_4",
+        "loc_study_5"
+      ],
+      "unlockedByDefault": true,
+      "ambientProfile": "rain_window",
+      "hotspotCoords": {
+        "x": -3,
+        "y": 1,
+        "z": 2
+      }
+    },
+    {
+      "id": "loc_rail_station_2",
+      "name": "Signal Control Room",
+      "description": "Drafty brick dispatch cabin humming with relay switches and timetable boards.",
+      "zone": "Platform Annex",
+      "scenePreset": "rail_station",
+      "connectedLocationIds": [
+        "loc_conservatory_1",
+        "loc_hotel_3",
+        "loc_gallery_4",
+        "loc_study_5"
+      ],
+      "unlockedByDefault": true,
+      "ambientProfile": "rain_window",
+      "hotspotCoords": {
+        "x": 0,
+        "y": 1,
+        "z": -2
+      }
+    },
+    {
+      "id": "loc_hotel_3",
+      "name": "Suite 407 Vestibule",
+      "description": "Velvet-carpeted hotel corridor ending at a magnetically sealed suite door.",
+      "zone": "Upper Suite",
+      "scenePreset": "hotel",
+      "connectedLocationIds": [
+        "loc_conservatory_1",
+        "loc_rail_station_2",
+        "loc_gallery_4",
+        "loc_study_5"
+      ],
+      "unlockedByDefault": false,
+      "unlockCondition": {
+        "requiredEvidenceIds": [
+          "ev_access_key"
+        ],
+        "requiredFactIds": []
+      },
+      "ambientProfile": "fluorescent_hum",
+      "hotspotCoords": {
+        "x": 3,
+        "y": 1,
+        "z": 2
+      }
+    },
+    {
+      "id": "loc_gallery_4",
+      "name": "Silent Gallery Wing",
+      "description": "Shadowed exhibition corridor where spotlights catch empty pedestals and security sensors.",
+      "zone": "Exhibition Hall",
+      "scenePreset": "gallery",
+      "connectedLocationIds": [
+        "loc_conservatory_1",
+        "loc_rail_station_2",
+        "loc_hotel_3",
+        "loc_study_5"
+      ],
+      "unlockedByDefault": true,
+      "ambientProfile": "exploration_drone",
+      "hotspotCoords": {
+        "x": 6,
+        "y": 1,
+        "z": -2
+      }
+    },
+    {
+      "id": "loc_study_5",
+      "name": "Private Study",
+      "description": "Timber-lined study bathed in amber desk lamp glow as rain streaks the tall window.",
+      "zone": "East Study",
+      "scenePreset": "study",
+      "connectedLocationIds": [
+        "loc_conservatory_1",
+        "loc_rail_station_2",
+        "loc_hotel_3",
+        "loc_gallery_4"
+      ],
+      "unlockedByDefault": true,
+      "ambientProfile": "clock_and_rain",
+      "hotspotCoords": {
+        "x": 9,
+        "y": 1,
+        "z": 2
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel_char_soren_lindqvist_victim",
+      "fromCharacterId": "char_soren_lindqvist",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Soren Lindqvist maintained formal dealings with Henrik Lindholm.",
+      "tensionLevel": 44,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_clara_rostova_victim",
+      "fromCharacterId": "char_clara_rostova",
+      "toCharacterId": "vic_primary",
+      "type": "conflicted_insider",
+      "description": "Clara Rostova faced acute scrutiny from Henrik Lindholm over recent discrepancies.",
+      "tensionLevel": 86,
+      "isPublic": false
+    },
+    {
+      "id": "rel_char_evelyn_cross_victim",
+      "fromCharacterId": "char_evelyn_cross",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Evelyn Cross maintained formal dealings with Henrik Lindholm.",
+      "tensionLevel": 39,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_helena_vane_victim",
+      "fromCharacterId": "char_helena_vane",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Helena Vane maintained formal dealings with Henrik Lindholm.",
+      "tensionLevel": 40,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_julian_mercer_victim",
+      "fromCharacterId": "char_julian_mercer",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Julian Mercer maintained formal dealings with Henrik Lindholm.",
+      "tensionLevel": 45,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_nadia_korsak_victim",
+      "fromCharacterId": "char_nadia_korsak",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Nadia Korsak maintained formal dealings with Henrik Lindholm.",
+      "tensionLevel": 31,
+      "isPublic": true
+    },
+    {
+      "id": "rel_char_victor_sterling_victim",
+      "fromCharacterId": "char_victor_sterling",
+      "toCharacterId": "vic_primary",
+      "type": "professional_associate",
+      "description": "Victor Sterling maintained formal dealings with Henrik Lindholm.",
+      "tensionLevel": 61,
+      "isPublic": true
+    }
+  ],
+  "characterKnowledge": [
+    {
+      "characterId": "char_soren_lindqvist",
+      "knownFactIds": [
+        "fact_innocent_alibi_0"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_0",
+          "statement": "Alright—I was here at 21:40 for a personal errand, but I walked out the gate before 22:05.",
+          "conditionType": "evidence_presented",
+          "requiredEvidenceIds": [
+            "ev_red_herring_1"
+          ]
+        }
+      ]
+    },
+    {
+      "characterId": "char_clara_rostova",
+      "knownFactIds": [
+        "fact_audit_pressure",
+        "fact_culprit_motive",
+        "fact_culprit_presence"
+      ],
+      "witnessedEventIds": [
+        "evt_incident_act",
+        "evt_alibi_staging"
+      ],
+      "suspectedCharacterIds": [
+        "char_soren_lindqvist"
+      ],
+      "disclosureRules": [
+        {
+          "factId": "fact_audit_pressure",
+          "statement": "Yes, Henrik Lindholm pressed me over pending records earlier, though that hardly proves foul play.",
+          "conditionType": "stress_threshold",
+          "minStress": 60,
+          "hintText": "Press Clara Rostova on pending audits."
+        },
+        {
+          "factId": "fact_culprit_motive",
+          "statement": "Wait—those marks on UV-Annotated Ledger Sheet were irregular authorizations I meant to settle tomorrow!",
+          "conditionType": "evidence_presented",
+          "requiredEvidenceIds": [
+            "ev_motive_ledger"
+          ],
+          "hintText": "Present UV-Annotated Ledger Sheet to Clara Rostova."
+        }
+      ]
+    },
+    {
+      "characterId": "char_evelyn_cross",
+      "knownFactIds": [
+        "fact_witness_corridor_time"
+      ],
+      "witnessedEventIds": [
+        "evt_scene_discovery"
+      ],
+      "suspectedCharacterIds": [
+        "char_clara_rostova"
+      ],
+      "disclosureRules": [
+        {
+          "factId": "fact_witness_corridor_time",
+          "statement": "I heard the sharp snap inside Rain-Swept Conservatory at 22:18 sharp—no chime ever sounded at 22:45.",
+          "conditionType": "always",
+          "contradictsTestimonyId": "test_char_clara_rostova"
+        }
+      ]
+    },
+    {
+      "characterId": "char_helena_vane",
+      "knownFactIds": [
+        "fact_innocent_alibi_3"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_3",
+          "statement": "I departed the wing before 22:05 and can verify my route on the entry register.",
+          "conditionType": "trust_threshold",
+          "minTrust": 71
+        }
+      ]
+    },
+    {
+      "characterId": "char_julian_mercer",
+      "knownFactIds": [
+        "fact_innocent_alibi_4"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_4",
+          "statement": "I departed the wing before 22:05 and can verify my route on the entry register.",
+          "conditionType": "trust_threshold",
+          "minTrust": 75
+        }
+      ]
+    },
+    {
+      "characterId": "char_nadia_korsak",
+      "knownFactIds": [
+        "fact_innocent_alibi_5"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_5",
+          "statement": "I departed the wing before 22:05 and can verify my route on the entry register.",
+          "conditionType": "trust_threshold",
+          "minTrust": 61
+        }
+      ]
+    },
+    {
+      "characterId": "char_victor_sterling",
+      "knownFactIds": [
+        "fact_innocent_alibi_6"
+      ],
+      "witnessedEventIds": [
+        "evt_early_exit"
+      ],
+      "suspectedCharacterIds": [],
+      "disclosureRules": [
+        {
+          "factId": "fact_innocent_alibi_6",
+          "statement": "I departed the wing before 22:05 and can verify my route on the entry register.",
+          "conditionType": "trust_threshold",
+          "minTrust": 64
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_forensic_anchor",
+      "name": "Shattered Decanter Seal",
+      "category": "biological",
+      "description": "Recovered in Rain-Swept Conservatory; indicates activity at 22:45 yet mechanical fracture marks 22:18.",
+      "locationId": "loc_conservatory_1",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_primary_anchor"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_anchor_time",
+          "label": "Fractured Time Marker",
+          "detailText": "Shows manual tampering occurred after 22:18.",
+          "revealsFactIds": [
+            "fact_contradicts_culprit_alibi"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "chemical_trace",
+      "forensicFindings": "Reagent peaks date toxin dispersion to 22:18, disproving the suspect's 22:45 witness claim.",
+      "relatedEventIds": [
+        "evt_incident_act",
+        "evt_alibi_staging"
+      ],
+      "relatedCharacterIds": [
+        "char_clara_rostova",
+        "char_evelyn_cross"
+      ],
+      "provenance": "Collected near the focal fixture in Rain-Swept Conservatory.",
+      "relatedDeductionIds": [
+        "ded_alibi_shatter"
+      ],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_access_key",
+      "name": "Master Annex Latch Key",
+      "category": "physical",
+      "description": "Heavy brass latch key stamped for Suite 407 Vestibule.",
+      "locationId": "loc_conservatory_1",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_annex_key"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_key_stamp",
+          "label": "Keyway Engraving",
+          "detailText": "Opens Suite 407 Vestibule after curfew hours.",
+          "revealsFactIds": []
+        }
+      ],
+      "forensicPuzzleType": "none",
+      "forensicFindings": "Standard master key fitted to Suite 407 Vestibule.",
+      "relatedEventIds": [
+        "evt_alibi_staging"
+      ],
+      "relatedCharacterIds": [
+        "char_clara_rostova"
+      ],
+      "provenance": "Found on the side console inside Rain-Swept Conservatory.",
+      "relatedDeductionIds": [],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_motive_ledger",
+      "name": "UV-Annotated Ledger Sheet",
+      "category": "financial",
+      "description": "Locked-drawer document from Signal Control Room revealing severe financial and reputational pressure.",
+      "locationId": "loc_rail_station_2",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_motive_record"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_motive_cipher",
+          "label": "Authorizing Initials",
+          "detailText": "Links irregular discrepancies directly to Clara Rostova.",
+          "revealsFactIds": [
+            "fact_culprit_motive"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "uv_scan",
+      "forensicFindings": "Ultraviolet illumination uncovers erased asset transfers initialed with Clara Rostova's private cipher.",
+      "relatedEventIds": [
+        "evt_incident_act"
+      ],
+      "relatedCharacterIds": [
+        "char_clara_rostova"
+      ],
+      "provenance": "Secured inside Signal Control Room.",
+      "relatedDeductionIds": [
+        "ded_motive_link"
+      ],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_scene_trace",
+      "name": "Smudged Gallery Pass",
+      "category": "personal",
+      "description": "Dropped inside Suite 407 Vestibule bearing fresh forensic trace matching Rain-Swept Conservatory.",
+      "locationId": "loc_hotel_3",
+      "discoveryCondition": {
+        "type": "unlock",
+        "requiredEvidenceIds": [
+          "ev_access_key"
+        ],
+        "hotspotId": "hs_annex_trace"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_trace_match",
+          "label": "Cross-Room Trace",
+          "detailText": "Places Clara Rostova in Rain-Swept Conservatory at 22:18 and Suite 407 Vestibule immediately afterward.",
+          "revealsFactIds": [
+            "fact_culprit_presence"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "fingerprint",
+      "forensicFindings": "Latent print lifting confirms unauthorized entry through the locked service hatch.",
+      "relatedEventIds": [
+        "evt_incident_act",
+        "evt_alibi_staging"
+      ],
+      "relatedCharacterIds": [
+        "char_clara_rostova"
+      ],
+      "provenance": "Recovered beneath the counter inside Suite 407 Vestibule.",
+      "relatedDeductionIds": [
+        "ded_motive_link"
+      ],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_corridor_log",
+      "name": "Corridor Entry Register",
+      "category": "digital",
+      "description": "Automated time-log verifying innocent departures prior to 22:05 in Silent Gallery Wing.",
+      "locationId": "loc_gallery_4",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_corridor_log"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_exit_entries",
+          "label": "Stamped Departures",
+          "detailText": "Confirms innocent suspects cleared the wing before 22:05.",
+          "revealsFactIds": [
+            "fact_innocents_cleared"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "document_compare",
+      "forensicFindings": "Entry log timestamps corroborate innocent suspects leaving prior to the 22:18 attack.",
+      "relatedEventIds": [
+        "evt_early_exit"
+      ],
+      "relatedCharacterIds": [
+        "char_soren_lindqvist",
+        "char_evelyn_cross"
+      ],
+      "provenance": "Desk terminal inside Silent Gallery Wing.",
+      "relatedDeductionIds": [
+        "ded_motive_link"
+      ],
+      "isMisleading": false,
+      "misleadingExplanation": null
+    },
+    {
+      "id": "ev_red_herring_1",
+      "name": "Muddy Threshold Print",
+      "category": "physical",
+      "description": "Suspicious trace left near Signal Control Room earlier in the evening.",
+      "locationId": "loc_rail_station_2",
+      "discoveryCondition": {
+        "type": "default",
+        "hotspotId": "hs_red_1"
+      },
+      "inspectableDetails": [
+        {
+          "id": "det_red_1",
+          "label": "Timestamp Residue",
+          "detailText": "Dates the mark to 21:40 — well before the 22:18 crime.",
+          "revealsFactIds": [
+            "fact_innocent_alibi_0"
+          ]
+        }
+      ],
+      "forensicPuzzleType": "none",
+      "forensicFindings": "Dated to 21:40, explaining Soren Lindqvist's earlier unrelated visit.",
+      "relatedEventIds": [
+        "evt_early_arrival"
+      ],
+      "relatedCharacterIds": [
+        "char_soren_lindqvist"
+      ],
+      "provenance": "Threshold of Signal Control Room.",
+      "relatedDeductionIds": [],
+      "isMisleading": true,
+      "misleadingExplanation": "Soren Lindqvist left this trace at 21:40 while handling a private debt and exited prior to 22:05."
+    }
+  ],
+  "testimonies": [
+    {
+      "id": "test_char_soren_lindqvist",
+      "characterId": "char_soren_lindqvist",
+      "statement": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_rail_station_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_clara_rostova",
+      "characterId": "char_clara_rostova",
+      "statement": "I stayed inside Suite 407 Vestibule from 22:00 to 23:00 and heard the chime echo cleanly at 22:45.",
+      "claimedTimelineEventIds": [
+        "evt_alibi_staging"
+      ],
+      "claimedLocationId": "loc_hotel_3",
+      "claimedTimeWindow": {
+        "start": "22:00",
+        "end": "23:00"
+      },
+      "isTruthful": false,
+      "contradictionIds": [
+        "ded_alibi_shatter"
+      ],
+      "contradictedByEvidenceIds": [
+        "ev_forensic_anchor",
+        "ev_scene_trace"
+      ],
+      "topicTags": [
+        "alibi",
+        "22:45"
+      ]
+    },
+    {
+      "id": "test_char_evelyn_cross",
+      "characterId": "char_evelyn_cross",
+      "statement": "I passed the corridor outside Rain-Swept Conservatory around 22:18 and heard a sharp snap followed by silence—there was no 22:45 signal.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_rail_station_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_helena_vane",
+      "characterId": "char_helena_vane",
+      "statement": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_rail_station_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_julian_mercer",
+      "characterId": "char_julian_mercer",
+      "statement": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_rail_station_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_nadia_korsak",
+      "characterId": "char_nadia_korsak",
+      "statement": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_rail_station_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    },
+    {
+      "id": "test_char_victor_sterling",
+      "characterId": "char_victor_sterling",
+      "statement": "I remained in Signal Control Room reviewing correspondence from 21:55 onward and heard nothing until 23:05.",
+      "claimedTimelineEventIds": [
+        "evt_early_exit"
+      ],
+      "claimedLocationId": "loc_rail_station_2",
+      "claimedTimeWindow": {
+        "start": "21:40",
+        "end": "22:05"
+      },
+      "isTruthful": true,
+      "contradictionIds": [],
+      "contradictedByEvidenceIds": [],
+      "topicTags": [
+        "corridor",
+        "timeline"
+      ]
+    }
+  ],
+  "innocentSecrets": [
+    {
+      "id": "sec_innocent_1",
+      "characterId": "char_soren_lindqvist",
+      "summary": "Soren Lindqvist visited briefly at 21:40 regarding an embarrassing private matter.",
+      "reasonForHiding": "Feared reputational exposure unrelated to the crime.",
+      "relatedEvidenceIds": [
+        "ev_red_herring_1"
+      ],
+      "relatedFactIds": [
+        "fact_innocent_alibi_0"
+      ],
+      "isRedHerring": true
+    }
+  ],
+  "decisiveDeductions": [
+    {
+      "id": "ded_alibi_shatter",
+      "title": "Shattered 22:45 Alibi",
+      "conclusion": "Shattered Decanter Seal and Evelyn Cross's witness testimony prove the incident happened at 22:18, invalidating Clara Rostova's 22:45 alibi.",
+      "requiredEvidenceIds": [
+        "ev_forensic_anchor"
+      ],
+      "requiredTestimonyIds": [
+        "test_char_clara_rostova",
+        "test_char_evelyn_cross"
+      ],
+      "requiredFactIds": [
+        "fact_contradicts_culprit_alibi",
+        "fact_witness_corridor_time"
+      ],
+      "disprovesCharacterIds": [],
+      "implicatesCharacterId": "char_clara_rostova",
+      "points": 50
+    },
+    {
+      "id": "ded_motive_link",
+      "title": "Audit Cover-Up & Scene Trace",
+      "conclusion": "UV-Annotated Ledger Sheet and Smudged Gallery Pass tie Clara Rostova directly to motive and scene presence while clearing innocent suspects.",
+      "requiredEvidenceIds": [
+        "ev_motive_ledger",
+        "ev_scene_trace"
+      ],
+      "requiredTestimonyIds": [],
+      "requiredFactIds": [
+        "fact_culprit_motive",
+        "fact_culprit_presence"
+      ],
+      "disprovesCharacterIds": [
+        "char_soren_lindqvist",
+        "char_evelyn_cross",
+        "char_helena_vane",
+        "char_julian_mercer",
+        "char_nadia_korsak",
+        "char_victor_sterling"
+      ],
+      "implicatesCharacterId": "char_clara_rostova",
+      "points": 50
+    }
+  ],
+  "proofConditions": {
+    "requiredCulpritId": "char_clara_rostova",
+    "requiredMotiveId": "mot_coverup",
+    "requiredOpportunityEventId": "evt_incident_act",
+    "minimumSupportingEvidenceCount": 2,
+    "requiredEvidenceIds": [
+      "ev_forensic_anchor",
+      "ev_motive_ledger",
+      "ev_scene_trace"
+    ],
+    "requiredContradictoryTestimonyIds": [
+      "test_char_clara_rostova"
+    ],
+    "requiredKeyEventIds": [
+      "evt_incident_act",
+      "evt_alibi_staging"
+    ],
+    "minimumDeductionScore": 70
+  },
+  "knowledgeGraph": {
+    "nodes": [
+      {
+        "id": "n_char_soren_lindqvist",
+        "type": "Character",
+        "label": "Soren Lindqvist",
+        "refId": "char_soren_lindqvist"
+      },
+      {
+        "id": "n_char_clara_rostova",
+        "type": "Character",
+        "label": "Clara Rostova",
+        "refId": "char_clara_rostova"
+      },
+      {
+        "id": "n_char_evelyn_cross",
+        "type": "Character",
+        "label": "Evelyn Cross",
+        "refId": "char_evelyn_cross"
+      },
+      {
+        "id": "n_char_helena_vane",
+        "type": "Character",
+        "label": "Helena Vane",
+        "refId": "char_helena_vane"
+      },
+      {
+        "id": "n_char_julian_mercer",
+        "type": "Character",
+        "label": "Julian Mercer",
+        "refId": "char_julian_mercer"
+      },
+      {
+        "id": "n_char_nadia_korsak",
+        "type": "Character",
+        "label": "Nadia Korsak",
+        "refId": "char_nadia_korsak"
+      },
+      {
+        "id": "n_char_victor_sterling",
+        "type": "Character",
+        "label": "Victor Sterling",
+        "refId": "char_victor_sterling"
+      },
+      {
+        "id": "n_loc_conservatory_1",
+        "type": "Location",
+        "label": "Rain-Swept Conservatory",
+        "refId": "loc_conservatory_1"
+      },
+      {
+        "id": "n_loc_rail_station_2",
+        "type": "Location",
+        "label": "Signal Control Room",
+        "refId": "loc_rail_station_2"
+      },
+      {
+        "id": "n_loc_hotel_3",
+        "type": "Location",
+        "label": "Suite 407 Vestibule",
+        "refId": "loc_hotel_3"
+      },
+      {
+        "id": "n_loc_gallery_4",
+        "type": "Location",
+        "label": "Silent Gallery Wing",
+        "refId": "loc_gallery_4"
+      },
+      {
+        "id": "n_loc_study_5",
+        "type": "Location",
+        "label": "Private Study",
+        "refId": "loc_study_5"
+      },
+      {
+        "id": "n_ev_forensic_anchor",
+        "type": "Evidence",
+        "label": "Shattered Decanter Seal",
+        "refId": "ev_forensic_anchor"
+      },
+      {
+        "id": "n_ev_access_key",
+        "type": "Evidence",
+        "label": "Master Annex Latch Key",
+        "refId": "ev_access_key"
+      },
+      {
+        "id": "n_ev_motive_ledger",
+        "type": "Evidence",
+        "label": "UV-Annotated Ledger Sheet",
+        "refId": "ev_motive_ledger"
+      },
+      {
+        "id": "n_ev_scene_trace",
+        "type": "Evidence",
+        "label": "Smudged Gallery Pass",
+        "refId": "ev_scene_trace"
+      },
+      {
+        "id": "n_ev_corridor_log",
+        "type": "Evidence",
+        "label": "Corridor Entry Register",
+        "refId": "ev_corridor_log"
+      },
+      {
+        "id": "n_ev_red_herring_1",
+        "type": "Evidence",
+        "label": "Muddy Threshold Print",
+        "refId": "ev_red_herring_1"
+      },
+      {
+        "id": "n_mot_coverup",
+        "type": "Motive",
+        "label": "Audit Cover-Up",
+        "refId": "mot_coverup"
+      },
+      {
+        "id": "n_evt_incident_act",
+        "type": "Event",
+        "label": "Fatal Confrontation (22:18)",
+        "refId": "evt_incident_act"
+      },
+      {
+        "id": "n_test_char_clara_rostova",
+        "type": "Testimony",
+        "label": "Clara Rostova's 22:45 Alibi",
+        "refId": "test_char_clara_rostova"
+      },
+      {
+        "id": "n_ded_alibi_shatter",
+        "type": "Deduction",
+        "label": "Shattered 22:45 Alibi",
+        "refId": "ded_alibi_shatter"
+      },
+      {
+        "id": "n_ded_motive_link",
+        "type": "Deduction",
+        "label": "Audit Cover-Up & Scene Trace",
+        "refId": "ded_motive_link"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_culprit_present",
+        "source": "n_char_clara_rostova",
+        "target": "n_evt_incident_act",
+        "type": "WAS_PRESENT_AT",
+        "weight": 1,
+        "isHidden": true
+      },
+      {
+        "id": "e_anchor_contradicts",
+        "source": "n_ev_forensic_anchor",
+        "target": "n_test_char_clara_rostova",
+        "type": "CONTRADICTS",
+        "weight": 1
+      },
+      {
+        "id": "e_motive_supports",
+        "source": "n_ev_motive_ledger",
+        "target": "n_mot_coverup",
+        "type": "SUPPORTS",
+        "weight": 0.95
+      },
+      {
+        "id": "e_trace_belongs",
+        "source": "n_ev_scene_trace",
+        "target": "n_char_clara_rostova",
+        "type": "BELONGS_TO",
+        "weight": 1
+      },
+      {
+        "id": "e_trace_confirms",
+        "source": "n_ev_scene_trace",
+        "target": "n_evt_incident_act",
+        "type": "CONFIRMS",
+        "weight": 0.92
+      },
+      {
+        "id": "e_witness_knows",
+        "source": "n_char_evelyn_cross",
+        "target": "n_ev_forensic_anchor",
+        "type": "KNOWS",
+        "weight": 0.85
+      },
+      {
+        "id": "e_ded_rel",
+        "source": "n_ded_alibi_shatter",
+        "target": "n_loc_conservatory_1",
+        "type": "RELATED_TO",
+        "weight": 0.9
+      },
+      {
+        "id": "e_red_rules_out",
+        "source": "n_ev_red_herring_1",
+        "target": "n_evt_incident_act",
+        "type": "RULES_OUT",
+        "weight": 0.75
+      }
+    ]
+  }
+}

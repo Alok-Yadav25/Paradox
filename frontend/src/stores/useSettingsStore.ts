@@ -78,6 +78,8 @@ function extractRecord(state: SettingsState): SettingsRecord {
   };
 }
 
+let settingsMutationEpoch = 0;
+
 function persistSnapshot(state: SettingsState): void {
   applyDomAccessibilityPreferences(state);
   void saveSettingsToDb(extractRecord(state)).catch(() => {
@@ -90,51 +92,61 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   hydrated: false,
 
   setThemePreset: (themePreset) => {
+    settingsMutationEpoch += 1;
     set({ themePreset });
     persistSnapshot(get());
   },
 
   setQualityPreset: (qualityPreset) => {
+    settingsMutationEpoch += 1;
     set({ qualityPreset });
     persistSnapshot(get());
   },
 
   setTextScale: (textScale) => {
+    settingsMutationEpoch += 1;
     set({ textScale });
     persistSnapshot(get());
   },
 
   setHighContrast: (highContrast) => {
+    settingsMutationEpoch += 1;
     set({ highContrast });
     persistSnapshot(get());
   },
 
   setReducedMotion: (reducedMotion) => {
+    settingsMutationEpoch += 1;
     set({ reducedMotion });
     persistSnapshot(get());
   },
 
   setSubtitlesEnabled: (subtitlesEnabled) => {
+    settingsMutationEpoch += 1;
     set({ subtitlesEnabled });
     persistSnapshot(get());
   },
 
   setLowStimulationAudio: (lowStimulationAudio) => {
+    settingsMutationEpoch += 1;
     set({ lowStimulationAudio });
     persistSnapshot(get());
   },
 
   setVoiceSynthesisEnabled: (voiceSynthesisEnabled) => {
+    settingsMutationEpoch += 1;
     set({ voiceSynthesisEnabled });
     persistSnapshot(get());
   },
 
   setAiEnhancementEnabled: (aiEnhancementEnabled) => {
+    settingsMutationEpoch += 1;
     set({ aiEnhancementEnabled });
     persistSnapshot(get());
   },
 
   setVolume: (channel, value) => {
+    settingsMutationEpoch += 1;
     const clamped = clampVolume(value);
     set((prev) => ({
       volumes: {
@@ -146,18 +158,26 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   },
 
   setMuted: (muted) => {
+    settingsMutationEpoch += 1;
     set({ muted });
     persistSnapshot(get());
   },
 
   toggleMute: () => {
+    settingsMutationEpoch += 1;
     set((prev) => ({ muted: !prev.muted }));
     persistSnapshot(get());
   },
 
   hydrateSettings: async () => {
+    const startEpoch = settingsMutationEpoch;
     try {
       const saved = await loadSettingsFromDb();
+      if (settingsMutationEpoch !== startEpoch) {
+        set({ hydrated: true });
+        applyDomAccessibilityPreferences(get());
+        return;
+      }
       if (saved) {
         set({
           ...DEFAULT_SETTINGS,
@@ -178,6 +198,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   },
 
   resetSettings: () => {
+    settingsMutationEpoch += 1;
     set({ ...DEFAULT_SETTINGS, hydrated: true });
     persistSnapshot(get());
   },

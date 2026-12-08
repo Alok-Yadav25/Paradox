@@ -1,0 +1,91 @@
+services:
+  - type: web
+    name: paradox-alok-yadav25
+    runtime: static
+    repo: https://github.com/Alok-Yadav25/Paradox
+    branch: main
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: frontend/dist
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_OFFLINE_ONLY
+        value: "false"
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: paradox-api-alok-yadav25
+          envVarKey: RENDER_EXTERNAL_URL
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+      - path: /assets/*.js
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /assets/*.css
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /assets/*.woff2
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /assets/audio/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /case-packs/*
+        name: Cache-Control
+        value: public, max-age=3600
+  - type: web
+    name: paradox-api-alok-yadav25
+    runtime: python
+    repo: https://github.com/Alok-Yadav25/Paradox
+    branch: main
+    plan: free
+    region: oregon
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: PARADOX_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: ALLOWED_ORIGINS
+        value: https://paradox-alok-yadav25.onrender.com
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_TIMEOUT_SECONDS
+        value: "8.0"
+      - key: AI_DAILY_GLOBAL_QUOTA
+        value: "200"
+      - key: AI_SESSION_QUOTA
+        value: "25"
+      - key: RATE_LIMIT_REQUESTS_PER_MINUTE
+        value: "30"
+      - key: DATABASE_URL
+        value: sqlite:///./backend/app/database/paradox.db

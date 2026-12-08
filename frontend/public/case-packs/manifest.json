@@ -1,0 +1,90 @@
+[
+  {
+    "caseId": "ch01_midnight_caller",
+    "chapter": 1,
+    "title": "Chapter I — The Midnight Caller",
+    "subtitle": "A pre-recorded telephone call masks the exact minute of Arthur Vance’s murder.",
+    "synopsis": "At 22:45, Blackwood Manor’s switchboard logged an outgoing call from Arthur Vance’s locked study—yet Arthur had been dead beside his shattered grandfather clock since 22:18. Untangle four insiders’ motives before dawn.",
+    "difficulty": "standard",
+    "themePreset": "midnight-noir",
+    "category": "campaign",
+    "fileName": "ch01_midnight_caller.json"
+  },
+  {
+    "caseId": "ch02_silent_gallery",
+    "chapter": 2,
+    "title": "Chapter II — The Silent Gallery",
+    "subtitle": "A vanished canvas, a poisoned restoration mist, and an altered security loop.",
+    "synopsis": "Edmund Blackwood was found dead inside Ledger Office after 22:18. 5 insiders remain within the cordoned premises—expose the falsified alibi and trace the real motive.",
+    "difficulty": "detective",
+    "themePreset": "archive",
+    "category": "campaign",
+    "fileName": "ch02_silent_gallery.json"
+  },
+  {
+    "caseId": "ch03_room_407",
+    "chapter": 3,
+    "title": "Chapter III — Room 407",
+    "subtitle": "Behind a magnetically sealed hotel door, the guest inside fell twenty minutes early.",
+    "synopsis": "Valerie Ashworth was found dead inside Suite 407 Vestibule after 22:18. 5 insiders remain within the cordoned premises—expose the falsified alibi and trace the real motive.",
+    "difficulty": "detective",
+    "themePreset": "crimson-incident",
+    "category": "campaign",
+    "fileName": "ch03_room_407.json"
+  },
+  {
+    "caseId": "ch04_echoes_of_vesper",
+    "chapter": 4,
+    "title": "Chapter IV — Echoes of Vesper",
+    "subtitle": "An abandoned platform terminal and a falsified railway signal tape.",
+    "synopsis": "Valerie Ashworth was found dead inside Suite 407 Vestibule after 22:18. 7 insiders remain within the cordoned premises—expose the falsified alibi and trace the real motive.",
+    "difficulty": "inspector",
+    "themePreset": "winter-silence",
+    "category": "campaign",
+    "fileName": "ch04_echoes_of_vesper.json"
+  },
+  {
+    "caseId": "ch05_glass_witness",
+    "chapter": 5,
+    "title": "Chapter V — The Glass Witness",
+    "subtitle": "Reflections across rain-wet glass expose a two-stage cover-up.",
+    "synopsis": "Henrik Lindholm was found dead inside Rain-Swept Conservatory after 22:18. 7 insiders remain within the cordoned premises—expose the falsified alibi and trace the real motive.",
+    "difficulty": "inspector",
+    "themePreset": "midnight-noir",
+    "category": "campaign",
+    "fileName": "ch05_glass_witness.json"
+  },
+  {
+    "caseId": "ch06_paradox_protocol",
+    "chapter": 6,
+    "title": "Chapter VI — The Paradox Protocol",
+    "subtitle": "Eight Bureau insiders, overlapping alibis, and the conspiracy behind every cold file.",
+    "synopsis": "Valerie Ashworth was found dead inside Ledger Office after 22:18. 8 insiders remain within the cordoned premises—expose the falsified alibi and trace the real motive.",
+    "difficulty": "mastermind",
+    "themePreset": "crimson-incident",
+    "category": "campaign",
+    "fileName": "ch06_paradox_protocol.json"
+  },
+  {
+    "caseId": "cold-case-1",
+    "chapter": 1,
+    "title": "Cold Case #041 — Pier 9 Fog",
+    "subtitle": "Sealed 1998 harbor homicide reopened with newly digitized signal tapes.",
+    "synopsis": "Gabriel Thorne was found dead inside Ledger Office after 22:18. 7 insiders remain within the cordoned premises—expose the falsified alibi and trace the real motive.",
+    "difficulty": "inspector",
+    "themePreset": "winter-silence",
+    "category": "cold_case",
+    "fileName": "cold-case-1.json"
+  },
+  {
+    "caseId": "cold-case-2",
+    "chapter": 2,
+    "title": "Cold Case #089 — The Winter Ledger",
+    "subtitle": "An unrecovered vault manifesto linking three syndicate witnesses.",
+    "synopsis": "Valerie Ashworth was found dead inside Silent Gallery Wing after 22:18. 8 insiders remain within the cordoned premises—expose the falsified alibi and trace the real motive.",
+    "difficulty": "mastermind",
+    "themePreset": "archive",
+    "category": "cold_case",
+    "fileName": "cold-case-2.json"
+  }
+]
