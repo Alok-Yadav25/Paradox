@@ -4,13 +4,21 @@
 
 PARADOX is a single-player neo-noir detective game set in Vesper City. Explore crime scenes, inspect evidence, question suspects, reconstruct timelines, and build a supported accusation. The core mystery runs in your browser; an optional Python API adds guarded AI dialogue and narrative enhancement without deciding the solution.
 
-**Made by [Alok Yadav](https://github.com/Alok-Yadav25)** · [Source code](https://github.com/Alok-Yadav25/Paradox) · [How to play](#how-to-play)
+**Made by [Alok Yadav](https://github.com/Alok-Yadav25)** · **[Play PARADOX](https://paradox-alok-yadav25.onrender.com)** · [Source code](https://github.com/Alok-Yadav25/Paradox) · [How to play](#how-to-play)
 
 ![PARADOX Vesper study artwork](frontend/public/assets/images/vesper-study-hero.webp)
 
 ## Live deployment
 
-Deployment is being prepared. Verified game and API URLs will be added here after the services are live. Hosting configuration is included in [render.yaml](render.yaml).
+| Component | Live URL | Hosting |
+| --- | --- | --- |
+| Game frontend | **[Play PARADOX](https://paradox-alok-yadav25.onrender.com)** | [Render Static Sites](https://render.com/docs/static-sites), free static hosting |
+| Optional API | [paradox-api-alok-yadav25.onrender.com](https://paradox-api-alok-yadav25.onrender.com/health) | [Render Web Services](https://render.com/docs/free), Free compute plan |
+| Player guide | [How to Play & Help](https://paradox-alok-yadav25.onrender.com/help) | Included in the frontend |
+
+Deployed and verified on **8 December 2026** from release commit [`1087b02`](https://github.com/Alok-Yadav25/Paradox/commit/1087b027808824d8db23c8a6522d15da542c508b). Both services are hosted on Render. Desktop/mobile smoke checks passed, public routes and assets load, CORS accepts the game origin, and the backend reports the configured Groq model ready. The API root is not a game page; use `/health` to check it or `/api/v1/capabilities` for feature availability.
+
+The free API can sleep after inactivity; the core game continues with local fallbacks. Hosting configuration is included in [render.yaml](render.yaml). New Git pushes require a manual deployment because automatic service deployment and Blueprint syncing are disabled.
 
 ## Contents
 

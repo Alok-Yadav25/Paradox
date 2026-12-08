@@ -64,3 +64,9 @@ The same 14 desktop/mobile browser tests were also run against the compiled prod
 ## GitHub release verification — 8 December 2026
 
 Before publication, the full check script passed: TypeScript, Prettier, ESLint, 72 frontend tests, Ruff, and 48 backend tests. All 14 desktop/mobile Playwright tests passed in 38.4 seconds. The production build passed in 8.02 seconds with the existing lazy Three.js bundle warning. The Render configuration passed validation against the current public JSON Schema. Source files and existing Git history were checked for the local credential and common secret patterns; environment files, databases, dependencies, caches, builds, and test artifacts remain excluded.
+
+## Live deployment verification — 8 December 2026
+
+Render deployed release `1087b027808824d8db23c8a6522d15da542c508b` to a free static frontend at <https://paradox-alok-yadav25.onrender.com> and a Free Python API at <https://paradox-api-alok-yadav25.onrender.com>. Both deploy records reached `live`. HTTP checks passed for the landing page, `/help`, `/cases`, hero artwork, GitHub icon, an audio asset, and the case-pack manifest. Security response headers and the public API URL in the lazy-loaded API client bundle were verified.
+
+Desktop and Pixel 7 browser smoke checks confirmed loaded hero artwork, creator profile links, working direct visits to `/help`, `/cases`, and `/menu`, no horizontal overflow on those routes, and zero page errors. The backend health, capabilities, and case-pack endpoints responded successfully. CORS preflight accepted the exact frontend origin. The provider connection check returned `ready` for `openai/gpt-oss-20b` without generating dialogue tokens. A live browser check also confirmed that Settings → Verify AI Connection reaches the deployed API and displays the ready result with zero page errors. Automatic deploys and Blueprint auto-sync remain disabled; documentation updates do not trigger another build.

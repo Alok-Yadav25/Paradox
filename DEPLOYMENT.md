@@ -2,7 +2,14 @@
 
 PARADOX uses a static React/Vite frontend and an optional FastAPI backend. The root [render.yaml](render.yaml) defines a free static site and a `plan: free` Python web service. No paid database or persistent disk is required.
 
-The repository is [Alok-Yadav25/Paradox](https://github.com/Alok-Yadav25/Paradox). Verified production URLs are listed in the [README](README.md#live-deployment) after launch.
+The repository is [Alok-Yadav25/Paradox](https://github.com/Alok-Yadav25/Paradox). The first deployment was verified on 8 December 2026:
+
+- **Frontend:** https://paradox-alok-yadav25.onrender.com — Render Static Site.
+- **API:** https://paradox-api-alok-yadav25.onrender.com — Render Free Python Web Service.
+- **API health:** https://paradox-api-alok-yadav25.onrender.com/health.
+- **Blueprint:** https://dashboard.render.com/blueprint/exs-dcbp49jrjlhs73c8d6m0.
+
+The live services run release commit `1087b027808824d8db23c8a6522d15da542c508b`. Subsequent documentation-only commits do not change that running release. Public links are also listed in the [README](README.md#live-deployment).
 
 ## Render configuration
 
